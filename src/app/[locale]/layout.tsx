@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost, Vazirmatn } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -10,7 +10,7 @@ import "../globals.css";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
-  weight: ["200", "300", "400", "500"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-vazir",
   display: "swap",
 });
@@ -36,6 +36,10 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f7f2e9",
 };
 
 export default async function LocaleLayout({

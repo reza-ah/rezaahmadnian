@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -103,17 +104,31 @@ export default async function HomePage({
         </div>
       </section>
 
-      <section className="section about" aria-label={dict.about}>
+      <section className="section about band-sand" aria-label={dict.about}>
         <div className="wrap">
           <SectionHead title={dict.about} />
-          <Reveal>
-            <p className="about-text reveal">{profile.about[locale]}</p>
-            <div className="section-more reveal">
-              <Link className="btn btn-ghost" href={`/${locale}/about`}>
-                {dict.moreAbout} ↗
-              </Link>
-            </div>
-          </Reveal>
+          <div className="about-strip">
+            <figure className="portrait reveal">
+              <Image
+                src={profile.portrait || heroImageFor(content).src}
+                alt={
+                  profile.portrait
+                    ? profile.portraitAlt[locale]
+                    : heroImageFor(content).alt[locale]
+                }
+                fill
+                sizes="(max-width: 900px) 92vw, 480px"
+              />
+            </figure>
+            <Reveal>
+              <p className="about-text reveal">{profile.about[locale]}</p>
+              <div className="about-more reveal">
+                <Link className="btn btn-ghost" href={`/${locale}/about`}>
+                  {dict.moreAbout} ↗
+                </Link>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </section>
 

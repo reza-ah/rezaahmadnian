@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img">
   <defs>
     <radialGradient id="bg" cx="50%" cy="38%" r="85%">
-      <stop offset="0%" stop-color="#241d14"/>
-      <stop offset="45%" stop-color="#14110c"/>
-      <stop offset="100%" stop-color="#080706"/>
+      <stop offset="0%" stop-color="#f3ead8"/>
+      <stop offset="45%" stop-color="#efe4cf"/>
+      <stop offset="100%" stop-color="#e7dbc2"/>
     </radialGradient>
     <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#e8d5a8"/>
-      <stop offset="45%" stop-color="#c9a86a"/>
-      <stop offset="100%" stop-color="#8a6d3b"/>
+      <stop offset="0%" stop-color="#d9b36a"/>
+      <stop offset="45%" stop-color="#b3862e"/>
+      <stop offset="100%" stop-color="#8a6420"/>
     </linearGradient>
     <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#b3862e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#b3862e" stop-opacity="0"/>
     </radialGradient>
     <filter id="grain">
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
@@ -23,15 +23,15 @@
   <rect width="1200" height="1500" fill="url(#bg)"/>
   
 <circle cx="600" cy="720" r="450" fill="url(#glow)"/>
-<circle cx="600" cy="700" r="400" fill="none" stroke="#c9a86a" stroke-opacity="0.14" stroke-dasharray="3 9"/><circle cx="600" cy="700" r="512" fill="none" stroke="#c9a86a" stroke-opacity="0.08" stroke-dasharray="3 12"/><line x1="20" y1="700" x2="1180" y2="700" stroke="#c9a86a" stroke-opacity="0.07"/><line x1="600" y1="120" x2="600" y2="1280" stroke="#c9a86a" stroke-opacity="0.07"/>
+<circle cx="600" cy="700" r="400" fill="none" stroke="#b3862e" stroke-opacity="0.14" stroke-dasharray="3 9"/><circle cx="600" cy="700" r="512" fill="none" stroke="#b3862e" stroke-opacity="0.08" stroke-dasharray="3 12"/><line x1="20" y1="700" x2="1180" y2="700" stroke="#b3862e" stroke-opacity="0.07"/><line x1="600" y1="120" x2="600" y2="1280" stroke="#b3862e" stroke-opacity="0.07"/>
 
 <g>
   <circle cx="365" cy="290" r="26" fill="none" stroke="url(#gold)" stroke-width="7"/>
   <line x1="365" y1="316" x2="365" y2="420" stroke="url(#gold)" stroke-width="5"/>
   <path d="M365 420 L515 660 L365 1050 L215 660 Z" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
   <path d="M365 420 L365 1050 M215 660 L515 660 M215 660 L365 840 L515 660 M365 420 L290 750 L365 1050 L440 750 Z"
-    fill="none" stroke="#c9a86a" stroke-width="2" stroke-opacity="0.55"/>
-  <path d="M365 530 L427 660 L365 815 L303 660 Z" fill="#c9a86a" fill-opacity="0.14" stroke="#e8d5a8" stroke-width="2.5"/>
+    fill="none" stroke="#b3862e" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M365 530 L427 660 L365 815 L303 660 Z" fill="#b3862e" fill-opacity="0.14" stroke="#d9b36a" stroke-width="2.5"/>
   <circle cx="365" cy="1115" r="17" fill="none" stroke="url(#gold)" stroke-width="6"/>
 </g>
 <g>
@@ -39,12 +39,12 @@
   <line x1="835" y1="316" x2="835" y2="420" stroke="url(#gold)" stroke-width="5"/>
   <path d="M835 420 L985 660 L835 1050 L685 660 Z" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
   <path d="M835 420 L835 1050 M685 660 L985 660 M685 660 L835 840 L985 660 M835 420 L760 750 L835 1050 L910 750 Z"
-    fill="none" stroke="#c9a86a" stroke-width="2" stroke-opacity="0.55"/>
-  <path d="M835 530 L897 660 L835 815 L773 660 Z" fill="#c9a86a" fill-opacity="0.14" stroke="#e8d5a8" stroke-width="2.5"/>
+    fill="none" stroke="#b3862e" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M835 530 L897 660 L835 815 L773 660 Z" fill="#b3862e" fill-opacity="0.14" stroke="#d9b36a" stroke-width="2.5"/>
   <circle cx="835" cy="1115" r="17" fill="none" stroke="url(#gold)" stroke-width="6"/>
 </g>
-<path d="M600 184 L602.56 197.44 L616 200 L602.56 202.56 L600 216 L597.44 202.56 L584 200 L597.44 197.44 Z" fill="#e8d5a8" opacity="0.8"/><path d="M130 1008 L131.92 1018.08 L142 1020 L131.92 1021.92 L130 1032 L128.08 1021.92 L118 1020 L128.08 1018.08 Z" fill="#e8d5a8" opacity="0.5"/><path d="M1070 1008 L1071.92 1018.08 L1082 1020 L1071.92 1021.92 L1070 1032 L1068.08 1021.92 L1058 1020 L1068.08 1018.08 Z" fill="#e8d5a8" opacity="0.5"/>
+<path d="M600 184 L602.56 197.44 L616 200 L602.56 202.56 L600 216 L597.44 202.56 L584 200 L597.44 197.44 Z" fill="#d9b36a" opacity="0.8"/><path d="M130 1008 L131.92 1018.08 L142 1020 L131.92 1021.92 L130 1032 L128.08 1021.92 L118 1020 L128.08 1018.08 Z" fill="#d9b36a" opacity="0.5"/><path d="M1070 1008 L1071.92 1018.08 L1082 1020 L1071.92 1021.92 L1070 1032 L1068.08 1021.92 L1058 1020 L1068.08 1018.08 Z" fill="#d9b36a" opacity="0.5"/>
 
-  <rect x="28" y="28" width="1144" height="1444" fill="none" stroke="#c9a86a" stroke-opacity="0.16"/>
+  <rect x="28" y="28" width="1144" height="1444" fill="none" stroke="#b3862e" stroke-opacity="0.16"/>
   <rect width="1200" height="1500" filter="url(#grain)"/>
 </svg>

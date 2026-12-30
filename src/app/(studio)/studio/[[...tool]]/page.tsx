@@ -12,7 +12,7 @@ export default function StudioPage() {
           minHeight: "100svh",
           display: "grid",
           placeItems: "center",
-          background: "#0a0908",
+          background: "#f7f2e9",
           color: "#ece5d8",
           fontFamily: "Tahoma, sans-serif",
           padding: "2rem",

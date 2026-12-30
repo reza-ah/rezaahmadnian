@@ -42,7 +42,7 @@ export function ServicesSection({
   processSteps: LocalizedString[];
 }) {
   return (
-    <section className="section" id="services" aria-label={dict.services}>
+    <section className="section band-white" id="services" aria-label={dict.services}>
       <div className="wrap">
         <SectionHead title={dict.services} count={services.length} />
         <Reveal>
@@ -93,7 +93,7 @@ export function TestimonialsSection({
   if (testimonials.length === 0) return null;
   return (
     <section
-      className="section testimonials"
+      className="section testimonials band-sand"
       aria-label={dict.testimonials}
     >
       <div className="wrap">

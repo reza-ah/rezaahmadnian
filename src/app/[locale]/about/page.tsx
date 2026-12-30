@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { SectionHead, ServicesSection } from "@/components/Sections";
-import { getSiteContent } from "@/lib/content";
+import { getSiteContent, heroImageFor } from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
 import { pageMetadata } from "@/lib/metadata";
 import { isLocale } from "@/lib/types";
@@ -51,18 +51,20 @@ export default async function AboutPage({
       <section className="section page-top" aria-label={dict.aboutMe}>
         <div className="wrap">
           <SectionHead title={dict.aboutMe} />
-          <div className={`about-layout${profile.portrait ? "" : " no-portrait"}`}>
-            {profile.portrait && (
-              <figure className="portrait">
-                <Image
-                  src={profile.portrait}
-                  alt={profile.portraitAlt[locale]}
-                  fill
-                  priority
-                  sizes="(max-width: 860px) 92vw, 520px"
-                />
-              </figure>
-            )}
+          <div className="about-layout">
+            <figure className="portrait">
+              <Image
+                src={profile.portrait || heroImageFor(content).src}
+                alt={
+                  profile.portrait
+                    ? profile.portraitAlt[locale]
+                    : heroImageFor(content).alt[locale]
+                }
+                fill
+                priority
+                sizes="(max-width: 860px) 92vw, 520px"
+              />
+            </figure>
             <Reveal>
               <p className="hero-role">{profile.role[locale]}</p>
               <h1 className="page-name">{profile.name[locale]}</h1>

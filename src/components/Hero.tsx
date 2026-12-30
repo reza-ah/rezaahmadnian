@@ -21,47 +21,50 @@ export default function Hero({
 
   return (
     <section className="hero">
-      <div className="hero-media">
-        <Image
-          src={image.src}
-          alt={image.alt[locale]}
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-        />
-      </div>
-      <div className="wrap hero-content">
-        <p className="hero-role">{profile.role[locale]}</p>
-        <h1 className="hero-name">
-          {first}
-          {rest.length > 0 && (
-            <>
-              {" "}
-              <span className="thin">{rest.join(" ")}</span>
-            </>
-          )}
-        </h1>
-        <p className="hero-line">{profile.heroLine[locale]}</p>
-        <div className="hero-ctas">
-          <Link className="btn btn-gold" href={`/${locale}/works`}>
-            {dict.viewWorks}
-          </Link>
-          <Link className="btn btn-ghost" href={`/${locale}#contact`}>
-            {dict.startProject}
-          </Link>
-        </div>
-        <div className="hero-meta">
-          <div className="hero-tools" aria-label={dict.designOnly}>
-            {profile.tools.map((tool) => (
-              <span key={tool}>{tool}</span>
-            ))}
+      <div className="wrap hero-inner">
+        <div className="hero-text">
+          <p className="hero-role">{profile.role[locale]}</p>
+          <h1 className="hero-name">
+            {first}
+            {rest.length > 0 && (
+              <>
+                {" "}
+                <span className="thin">{rest.join(" ")}</span>
+              </>
+            )}
+          </h1>
+          <p className="hero-line">{profile.heroLine[locale]}</p>
+          <div className="hero-ctas">
+            <Link className="btn btn-gold" href={`/${locale}/works`}>
+              {dict.viewWorks}
+            </Link>
+            <Link className="btn btn-ghost" href={`/${locale}#contact`}>
+              {dict.startProject}
+            </Link>
           </div>
-          <a className="scroll-hint" href="#works">
-            {dict.scroll}
-            <span className="line" aria-hidden="true" />
-          </a>
+          <div className="hero-meta">
+            <div className="hero-tools" aria-label={dict.designOnly}>
+              {profile.tools.map((tool) => (
+                <span key={tool}>{tool}</span>
+              ))}
+            </div>
+            <a className="scroll-hint" href="#works">
+              {dict.scroll}
+              <span className="line" aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        <figure className="hero-panel">
+          <Image
+            src={image.src}
+            alt={image.alt[locale]}
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 900px) 92vw, 46vw"
+          />
+        </figure>
       </div>
     </section>
   );
