@@ -20,7 +20,9 @@ export function getSanityClient(): SanityClient | null {
       projectId: sanityProjectId,
       dataset: sanityDataset,
       apiVersion: sanityApiVersion,
-      useCdn: true,
+      // Fresh reads (no API CDN cache) so newly published content
+      // is picked up on the next ISR regeneration; traffic is low.
+      useCdn: false,
       perspective: "published",
     });
   }

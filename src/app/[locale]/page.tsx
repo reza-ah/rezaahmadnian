@@ -9,8 +9,9 @@ import { getSiteContent, siteUrl } from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
 import { isLocale, type Locale } from "@/lib/types";
 
-/** Refresh Sanity content at most hourly (ISR). */
-export const revalidate = 3600;
+/** Refresh Sanity content at most once a minute (ISR), so newly
+ * published works appear quickly without a redeploy. */
+export const revalidate = 60;
 export const dynamicParams = false;
 
 export async function generateMetadata({
