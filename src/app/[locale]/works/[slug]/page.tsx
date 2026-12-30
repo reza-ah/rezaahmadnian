@@ -88,7 +88,7 @@ export default async function WorkDetailPage({
             </div>
           </div>
 
-          {content.works.length > 1 && (
+          {content.works.length > 2 && previous.id !== next.id && (
             <nav className="detail-pager" aria-label={dict.works}>
               <Link href={`/${locale}/works/${previous.slug}`}>
                 <span className="pager-label">← {dict.previousWork}</span>

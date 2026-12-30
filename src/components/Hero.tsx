@@ -24,7 +24,7 @@ export default function Hero({
       <div className="wrap hero-inner">
         <div className="hero-text">
           <p className="hero-role">{profile.role[locale]}</p>
-          <h1 className="hero-name">
+          <h1 className="hero-name" aria-label={name}>
             {first}
             {rest.length > 0 && (
               <>

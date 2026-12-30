@@ -53,7 +53,7 @@ export default function Footer({
         </div>
 
         <div className="footer-base">
-          <span>
+          <span aria-label={`© ${year} ${profile.name[locale]} — ${dict.rights}`}>
             © {year} {profile.name[locale]} — {dict.rights}
           </span>
           <span>{dict.designOnly}</span>

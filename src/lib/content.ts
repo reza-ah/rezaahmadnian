@@ -157,9 +157,14 @@ function mapImage(
   const src = urlForImage(image as never, { width: 1800 });
   if (!src) return null;
   const alt = plainLocalized(image.alt);
+  // Filename-like alt text (e.g. "Eagle-Ring") is not human alt text.
+  const human = (value: string, fallback: string) =>
+    !value || /^[A-Za-z0-9]+([-_][A-Za-z0-9]+)+$/.test(value) || /\.(png|jpe?g|webp|avif)$/i.test(value)
+      ? fallback
+      : value;
   return {
     src,
-    alt: { fa: alt.fa || fallbackAlt.fa, en: alt.en || fallbackAlt.en },
+    alt: { fa: human(alt.fa, fallbackAlt.fa), en: human(alt.en, fallbackAlt.en) },
   };
 }
 
@@ -327,7 +332,11 @@ export function featuredWorks(works: Work[], limit = 6): Work[] {
   const featured = works
     .filter((work) => work.featured)
     .sort((a, b) => a.featuredOrder - b.featuredOrder || a.order - b.order);
-  return (featured.length > 0 ? featured : works).slice(0, limit);
+  if (featured.length >= 3) return featured.slice(0, limit);
+  // Fill a sparse homepage selection with other works (up to four)
+  // so the grid never shows a single card beside empty space.
+  const rest = works.filter((work) => !featured.includes(work));
+  return [...featured, ...rest].slice(0, Math.min(limit, 4));
 }
 
 /**

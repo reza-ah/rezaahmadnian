@@ -36,8 +36,11 @@ export default function WorksExplorer({
       ? works
       : works.filter((work) => work.tags.includes(activeTag));
 
+  const showFilters = works.length > 2 && visibleTags.length > 1;
+
   return (
     <>
+      {showFilters && (
       <div className="filter-chips" role="group" aria-label={dict.filterBy}>
         <button
           type="button"
@@ -63,6 +66,7 @@ export default function WorksExplorer({
           </button>
         ))}
       </div>
+      )}
 
       {filtered.length > 0 ? (
         <WorksGrid

@@ -28,7 +28,7 @@ export function SectionHead({
         <p className="section-eyebrow" aria-hidden="true">
           {title}
         </p>
-        <h2 className="section-title">
+        <h2 className="section-title" aria-label={title}>
           {words.join(" ")}
           {last && (
             <>
