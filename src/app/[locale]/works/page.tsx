@@ -44,7 +44,7 @@ export default async function WorksPage({
 
   return (
     <PageShell locale={locale} dict={dict} content={content}>
-      <section className="section page-top" aria-label={dict.allWorks}>
+      <section className="section page-top band-stone" aria-label={dict.allWorks}>
         <div className="wrap">
           <WorksExplorer
             locale={locale}

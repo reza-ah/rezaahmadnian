@@ -163,3 +163,6 @@ src/lib/                     اتصال Sanity، تگ‌ها (tags.ts)، محت�
 src/sanity/schemas/          مدل‌های محتوا (پروفایل، اثر، خدمت، نظر، پرسش، تنظیمات)
 public/images/               تصاویر پیش‌فرض (فقط تا قبل از وصل‌شدن محتوای واقعی)
 ```
+
+## v7
+Less white: alternating stone/dark bands, dark selected-works, tighter spacing.

@@ -92,7 +92,7 @@ export default async function HomePage({
         image={heroImageFor(content)}
       />
 
-      <section className="section" id="works" aria-label={dict.selectedWorks}>
+      <section className="section band-dark" id="works" aria-label={dict.selectedWorks}>
         <div className="wrap">
           <SectionHead
             title={dict.selectedWorks}

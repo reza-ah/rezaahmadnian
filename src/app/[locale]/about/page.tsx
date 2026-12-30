@@ -48,7 +48,7 @@ export default async function AboutPage({
 
   return (
     <PageShell locale={locale} dict={dict} content={content}>
-      <section className="section page-top" aria-label={dict.aboutMe}>
+      <section className="section page-top band-stone" aria-label={dict.aboutMe}>
         <div className="wrap">
           <p className="section-eyebrow" aria-hidden="true">
             {dict.aboutMe}

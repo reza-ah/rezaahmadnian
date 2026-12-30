@@ -939,3 +939,80 @@ html[lang="fa"] .filter-group-label { letter-spacing: 0.03em; font-size: 0.95rem
 }
 .hero-panel { aspect-ratio: 4 / 3; width: min(760px, 100%); background: #0a0a09; }
 .hero-panel img { object-fit: contain; }
+
+/* ---------- v7: less white, alternating bands ---------- */
+:root {
+  --bg: #e9e6df;
+  --bg-soft: #efede9;
+  --stone: #e6e1d7;
+  --stone-deep: #ddd6c8;
+  --charcoal: #141412;
+  --card-dark: #1e1e1c;
+}
+body { background: var(--stone); }
+.wrap { width: min(1320px, 100%); }
+.section { padding-block: clamp(2.6rem, 6.5vh, 4.2rem); }
+.section-head { margin-bottom: clamp(1.6rem, 3.5vh, 2.4rem); }
+.section-more { margin-top: clamp(1.6rem, 3.5vh, 2.4rem); }
+.band-white { background: var(--bg-soft); }
+.band-sand { background: var(--stone); }
+.band-stone { background: var(--stone); border-block: 1px solid rgba(17,17,16,0.08); }
+.hero { padding-top: clamp(7.5rem, 14vh, 9.5rem); padding-bottom: clamp(2.8rem, 6vh, 4.2rem); }
+.hero-panel { width: min(920px, 100%); margin-top: clamp(2rem, 4.5vh, 3rem); }
+.footer { padding-block: clamp(3.6rem, 8vh, 5.6rem) 2.2rem; }
+
+/* Selected works: dark charcoal band */
+.band-dark {
+  background:
+    radial-gradient(900px 420px at 50% -8%, rgba(217,188,122,0.12), transparent 68%),
+    var(--charcoal);
+  color: #f5f3ee;
+}
+.band-dark .section-title { color: #f5f3ee; }
+.band-dark .section-title .tone { color: #bdb8ac; }
+.band-dark .section-eyebrow { color: #cfc9ba; }
+.band-dark .section-count { color: #cfc9ba; }
+.band-dark .work {
+  background: var(--card-dark);
+  border: 1px solid rgba(245,243,238,0.1);
+}
+.band-dark .work:hover { box-shadow: 0 18px 44px rgba(0,0,0,0.45); border-color: rgba(217,188,122,0.45); }
+.band-dark .work-title { color: #f5f3ee; }
+.band-dark .work:hover .work-title { color: #fff; }
+.band-dark .work-num, .band-dark .work-cat { color: #c9c3b4; }
+.band-dark .btn-ghost { border-color: rgba(245,243,238,0.45); color: #f5f3ee; }
+.band-dark .btn-ghost:hover { background: #f5f3ee; color: var(--ink); border-color: #f5f3ee; }
+.band-dark .empty-note { color: #cfc9ba; }
+
+/* Works on stone (all-works page): pale cards with definition */
+.band-stone .work { background: #f7f5f0; border: 1px solid rgba(17,17,16,0.09); }
+.band-stone .chip { background: #f7f5f0; border-color: rgba(17,17,16,0.16); }
+.band-stone .chip.is-active { background: var(--ink); color: #fff; }
+
+/* Services / process / FAQ: deeper tint + border */
+.service, .process-step, .faq-item {
+  background: var(--stone-deep);
+  border: 1px solid rgba(138,108,42,0.28);
+}
+.band-white .service, .band-white .process-step { background: var(--stone); }
+.quote { background: #f7f5f0; border: 1px solid rgba(17,17,16,0.09); }
+
+/* About: stone with larger portrait */
+.about-strip { grid-template-columns: minmax(280px, 500px) 1fr; }
+.portrait { box-shadow: 0 24px 54px rgba(17,17,16,0.22); }
+.about-layout { grid-template-columns: minmax(300px, 520px) 1fr; }
+
+/* Detail: info panel card on stone */
+.detail-info {
+  background: #f7f5f0;
+  border: 1px solid rgba(17,17,16,0.09);
+  border-radius: 22px;
+  padding: clamp(1.4rem, 2.6vw, 2.1rem);
+}
+.detail-pager { margin-top: clamp(2.6rem, 6vh, 4.2rem); }
+.back-link { margin-bottom: 1.6rem; }
+
+@media (max-width: 560px) {
+  .section { padding-block: 2.2rem; }
+  .hero { padding-top: 6.8rem; }
+}

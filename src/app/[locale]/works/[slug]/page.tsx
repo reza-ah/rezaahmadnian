@@ -60,7 +60,7 @@ export default async function WorkDetailPage({
 
   return (
     <PageShell locale={locale} dict={dict} content={content}>
-      <section className="section page-top" aria-label={work.title[locale]}>
+      <section className="section page-top band-stone" aria-label={work.title[locale]}>
         <div className="wrap">
           <Link className="back-link" href={`/${locale}/works`}>
             {locale === "fa" ? "→" : "←"} {dict.backToWorks}

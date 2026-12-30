@@ -157,7 +157,7 @@ export function FaqSection({
 }) {
   if (faqs.length === 0) return null;
   return (
-    <section className="section faq" aria-label={dict.faq}>
+    <section className="section faq band-stone" aria-label={dict.faq}>
       <div className="wrap">
         <SectionHead title={dict.faq} eyebrow={dict.eyebrowFaq} />
         <Reveal>
