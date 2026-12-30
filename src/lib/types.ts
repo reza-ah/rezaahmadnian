@@ -69,6 +69,9 @@ export interface SiteSettings {
   studioUrl: string;
   whatsappUrl: string;
   telegramUrl: string;
+  pinterestUrl: string;
+  linkedinUrl: string;
+  xUrl: string;
 }
 
 export interface Service {

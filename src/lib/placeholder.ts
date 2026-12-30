@@ -146,4 +146,7 @@ export const placeholderSettings: SiteSettings = {
   studioUrl: "https://aureldesign.ir",
   whatsappUrl: "",
   telegramUrl: "",
+  pinterestUrl: "",
+  linkedinUrl: "",
+  xUrl: "",
 };

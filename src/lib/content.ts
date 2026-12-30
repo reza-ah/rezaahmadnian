@@ -41,7 +41,7 @@ const CONTENT_QUERY = /* groq */ `{
     featured, featuredOrder, order
   },
   "settings": *[_type == "siteSettings"][0]{
-    email, instagramUrl, studioUrl, whatsappUrl, telegramUrl
+    email, instagramUrl, studioUrl, whatsappUrl, telegramUrl, pinterestUrl, linkedinUrl, xUrl
   },
   "services": *[_type == "service"] | order(order asc, _createdAt asc){
     _id, title, description
@@ -97,6 +97,9 @@ interface SanityContentResult {
     studioUrl?: string;
     whatsappUrl?: string;
     telegramUrl?: string;
+    pinterestUrl?: string;
+    linkedinUrl?: string;
+    xUrl?: string;
   } | null;
   services?: Array<{
     _id: string;
@@ -274,6 +277,9 @@ function mapSettings(raw: SanityContentResult["settings"]): SiteSettings {
     studioUrl: raw.studioUrl?.trim() || placeholderSettings.studioUrl,
     whatsappUrl: raw.whatsappUrl?.trim() ?? "",
     telegramUrl: raw.telegramUrl?.trim() ?? "",
+    pinterestUrl: raw.pinterestUrl?.trim() ?? "",
+    linkedinUrl: raw.linkedinUrl?.trim() ?? "",
+    xUrl: raw.xUrl?.trim() ?? "",
   };
 }
 

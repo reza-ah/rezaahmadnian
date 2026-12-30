@@ -60,7 +60,13 @@ function personJsonLd(
     description: profile.about[locale],
     url: `${siteUrl}/${locale}`,
     email: settings.email,
-    sameAs: [settings.instagramUrl, settings.studioUrl],
+    sameAs: [
+      settings.instagramUrl,
+      settings.pinterestUrl,
+      settings.linkedinUrl,
+      settings.xUrl,
+      settings.studioUrl,
+    ].filter(Boolean),
     knowsAbout: ["Jewelry design", "Jewelry CAD modeling", ...profile.tools],
   };
 }

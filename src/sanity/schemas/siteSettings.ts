@@ -30,6 +30,24 @@ export const siteSettings = defineType({
       description: "مثلاً https://t.me/username — اگر خالی باشد نشان داده نمی‌شود.",
     }),
     defineField({
+      name: "pinterestUrl",
+      title: "لینک پینترست",
+      type: "url",
+      description: "مثلاً https://www.pinterest.com/username — اگر خالی باشد نشان داده نمی‌شود.",
+    }),
+    defineField({
+      name: "linkedinUrl",
+      title: "لینک لینکدین",
+      type: "url",
+      description: "مثلاً https://www.linkedin.com/in/username — اگر خالی باشد نشان داده نمی‌شود.",
+    }),
+    defineField({
+      name: "xUrl",
+      title: "لینک ایکس (توییتر)",
+      type: "url",
+      description: "مثلاً https://x.com/username — اگر خالی باشد نشان داده نمی‌شود.",
+    }),
+    defineField({
       name: "studioUrl",
       title: "لینک استودیو آرل دیزاین",
       type: "url",

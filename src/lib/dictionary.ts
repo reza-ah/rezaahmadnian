@@ -38,6 +38,12 @@ export interface Dictionary {
   formTypes: string[];
   whatsapp: string;
   telegram: string;
+  emailLabel: string;
+  instagram: string;
+  pinterest: string;
+  linkedin: string;
+  xLabel: string;
+  socialLinks: string;
   studio: string;
   rights: string;
   designOnly: string;
@@ -108,6 +114,12 @@ export const dictionary: Record<Locale, Dictionary> = {
     ],
     whatsapp: "واتساپ",
     telegram: "تلگرام",
+    emailLabel: "ایمیل",
+    instagram: "اینستاگرام",
+    pinterest: "پینترست",
+    linkedin: "لینکدین",
+    xLabel: "ایکس (توییتر)",
+    socialLinks: "شبکه‌های اجتماعی و راه‌های تماس",
     studio: "استودیو آرل دیزاین",
     rights: "تمامی حقوق آثار محفوظ است.",
     designOnly: "طراحی و مدل‌سازی سه‌بعدی جواهرات",
@@ -179,6 +191,12 @@ export const dictionary: Record<Locale, Dictionary> = {
     ],
     whatsapp: "WhatsApp",
     telegram: "Telegram",
+    emailLabel: "Email",
+    instagram: "Instagram",
+    pinterest: "Pinterest",
+    linkedin: "LinkedIn",
+    xLabel: "X (Twitter)",
+    socialLinks: "Social media and contact links",
     studio: "Aurel Design Studio",
     rights: "All works reserved.",
     designOnly: "Jewelry design & 3D modeling",

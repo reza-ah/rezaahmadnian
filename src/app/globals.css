@@ -1016,3 +1016,32 @@ body { background: var(--stone); }
   .section { padding-block: 2.2rem; }
   .hero { padding-top: 6.8rem; }
 }
+
+/* Gold social icon row (footer + contact) */
+.social-icons {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+}
+.social-icons a {
+  display: inline-flex;
+  color: #c9a24b;
+  border-bottom: none;
+  padding: 0.2rem;
+  transition: color 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+}
+.social-icons a:hover {
+  color: #e8cd8a;
+  border-color: transparent;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 10px rgba(201, 162, 75, 0.35));
+}
+.social-icons svg { width: 23px; height: 23px; display: block; }
+.social-icons--small { gap: 0.9rem; }
+.social-icons--small svg { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) {
+  .social-icons a { transition: none; }
+  .social-icons a:hover { transform: none; }
+}
