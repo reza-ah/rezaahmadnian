@@ -1,28 +1,33 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import type { Dictionary } from "@/lib/dictionary";
-import type { Locale, Profile } from "@/lib/types";
+import type { Locale, LocalizedString, Profile } from "@/lib/types";
 
 export default function Hero({
   locale,
   profile,
   dict,
+  image,
 }: {
   locale: Locale;
   profile: Profile;
   dict: Dictionary;
+  /** Resolved hero image: uploaded hero, else first featured work. */
+  image: { src: string; alt: LocalizedString };
 }) {
   const name = profile.name[locale];
   const [first, ...rest] = name.split(" ");
 
   return (
     <section className="hero">
-      <div className="hero-media" aria-hidden="true">
+      <div className="hero-media">
         <Image
-          src={profile.heroImage}
-          alt=""
+          src={image.src}
+          alt={image.alt[locale]}
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
         />
       </div>
@@ -38,6 +43,14 @@ export default function Hero({
           )}
         </h1>
         <p className="hero-line">{profile.heroLine[locale]}</p>
+        <div className="hero-ctas">
+          <Link className="btn btn-gold" href={`/${locale}/works`}>
+            {dict.viewWorks}
+          </Link>
+          <Link className="btn btn-ghost" href={`/${locale}#contact`}>
+            {dict.startProject}
+          </Link>
+        </div>
         <div className="hero-meta">
           <div className="hero-tools" aria-label={dict.designOnly}>
             {profile.tools.map((tool) => (

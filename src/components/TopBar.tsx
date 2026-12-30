@@ -1,18 +1,52 @@
-import Link from "next/link";
+"use client";
 
-import type { Locale } from "@/lib/types";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+
+import type { Dictionary } from "@/lib/dictionary";
+import { localeCookie, type Locale } from "@/lib/types";
 
 export default function TopBar({
   locale,
   name,
+  dict,
 }: {
   locale: Locale;
   name: string;
+  dict: Dictionary;
 }) {
+  const pathname = usePathname() ?? `/${locale}`;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Remember the language the visitor is reading in; the root URL
+  // redirects to it next time.
+  useEffect(() => {
+    document.cookie = `${localeCookie}=${locale}; path=/; max-age=${
+      60 * 60 * 24 * 365
+    }; samesite=lax`;
+  }, [locale]);
+
+  const navItems = [
+    { href: `/${locale}`, label: dict.home, exact: true },
+    { href: `/${locale}/works`, label: dict.works, exact: false },
+    { href: `/${locale}/about`, label: dict.aboutMe, exact: false },
+    { href: `/${locale}#contact`, label: dict.contact, exact: false },
+  ];
+
+  const isCurrent = (href: string, exact: boolean) => {
+    const path = href.split("#")[0];
+    return exact ? pathname === path : pathname.startsWith(path) && !href.includes("#");
+  };
+
+  /** Same page in the other language. */
+  const otherLocalePath = (target: Locale) =>
+    pathname.replace(/^\/(fa|en)(?=\/|$)/, `/${target}`);
+
   return (
     <header className="topbar">
       <div className="wrap topbar-inner">
-        <Link href={`/${locale}`} className="brand" aria-label={name}>
+        <Link href={`/${locale}`} className="brand" aria-label={name} onClick={() => setMenuOpen(false)}>
           {locale === "fa" ? (
             name
           ) : (
@@ -21,14 +55,54 @@ export default function TopBar({
             </>
           )}
         </Link>
-        <nav className="lang-switch" aria-label="Language / زبان">
-          <Link href="/fa" hrefLang="fa" aria-current={locale === "fa"}>
-            فارسی
-          </Link>
-          <span className="sep" aria-hidden="true" />
-          <Link href="/en" hrefLang="en" aria-current={locale === "en"}>
-            EN
-          </Link>
+
+        <button
+          type="button"
+          className="menu-button"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          aria-label={dict.menu}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
+
+        <nav
+          id="main-nav"
+          className={`main-nav${menuOpen ? " is-open" : ""}`}
+          aria-label={dict.menu}
+        >
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={isCurrent(item.href, item.exact) ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <span className="nav-sep" aria-hidden="true" />
+          <span className="lang-switch" aria-label="Language / زبان">
+            <Link
+              href={otherLocalePath("fa")}
+              hrefLang="fa"
+              aria-current={locale === "fa"}
+              onClick={() => setMenuOpen(false)}
+            >
+              فارسی
+            </Link>
+            <span className="sep" aria-hidden="true" />
+            <Link
+              href={otherLocalePath("en")}
+              hrefLang="en"
+              aria-current={locale === "en"}
+              onClick={() => setMenuOpen(false)}
+            >
+              EN
+            </Link>
+          </span>
         </nav>
       </div>
     </header>

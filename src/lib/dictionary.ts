@@ -1,58 +1,165 @@
 import type { Locale } from "./types";
 
 export interface Dictionary {
+  home: string;
   works: string;
+  allWorks: string;
   about: string;
+  aboutMe: string;
   contact: string;
   startProject: string;
+  viewWorks: string;
   scroll: string;
   selectedWorks: string;
   close: string;
   previous: string;
   next: string;
+  previousWork: string;
+  nextWork: string;
   viewWork: string;
+  viewDetails: string;
+  all: string;
+  filterBy: string;
+  noWorks: string;
+  services: string;
+  process: string;
+  testimonials: string;
+  faq: string;
+  tools: string;
+  moreAbout: string;
+  backToWorks: string;
+  menu: string;
+  formName: string;
+  formEmail: string;
+  formType: string;
+  formMessage: string;
+  formSend: string;
+  formHint: string;
+  formTypes: string[];
+  whatsapp: string;
+  telegram: string;
   studio: string;
   rights: string;
   designOnly: string;
   metaTitle: string;
   metaDescription: string;
+  worksMetaTitle: string;
+  worksMetaDescription: string;
+  aboutMetaTitle: string;
+  aboutMetaDescription: string;
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
   fa: {
-    works: "آثار",
+    home: "خانه",
+    works: "نمونه‌کارها",
+    allWorks: "همهٔ نمونه‌کارها",
     about: "درباره",
+    aboutMe: "درباره من",
     contact: "تماس",
     startProject: "شروع یک پروژه",
+    viewWorks: "دیدن نمونه‌کارها",
     scroll: "اسکرول",
     selectedWorks: "آثار منتخب",
     close: "بستن",
     previous: "قبلی",
     next: "بعدی",
+    previousWork: "اثر قبلی",
+    nextWork: "اثر بعدی",
     viewWork: "مشاهدهٔ اثر",
+    viewDetails: "جزئیات اثر",
+    all: "همه",
+    filterBy: "فیلتر بر اساس دسته‌بندی",
+    noWorks: "در این دسته‌بندی اثری نیست.",
+    services: "خدمات طراحی",
+    process: "روند کار",
+    testimonials: "نظر مشتری‌ها",
+    faq: "پرسش‌های پرتکرار",
+    tools: "ابزارها",
+    moreAbout: "بیشتر درباره من",
+    backToWorks: "بازگشت به نمونه‌کارها",
+    menu: "منو",
+    formName: "نام شما",
+    formEmail: "ایمیل شما",
+    formType: "نوع پروژه",
+    formMessage: "دربارهٔ پروژه‌تان بنویسید",
+    formSend: "ارسال با ایمیل",
+    formHint: "با زدن دکمه، برنامهٔ ایمیل شما با متن آماده باز می‌شود.",
+    formTypes: [
+      "طراحی انگشتر",
+      "طراحی جواهر",
+      "مدل‌سازی سه‌بعدی (CAD)",
+      "پروژهٔ دیگر",
+    ],
+    whatsapp: "واتساپ",
+    telegram: "تلگرام",
     studio: "استودیو آرل دیزاین",
     rights: "تمامی حقوق آثار محفوظ است.",
     designOnly: "طراحی و مدل‌سازی سه‌بعدی جواهرات",
     metaTitle: "رضا احمدنیان | طراح جواهرات",
     metaDescription:
       "پورتفولیوی رضا احمدنیان، طراح جواهرات؛ طراحی و مدل‌سازی سه‌بعدی با MatrixGold، Rhino و ZBrush برای برندها و پروژه‌های شخصی.",
+    worksMetaTitle: "نمونه‌کارها | رضا احمدنیان",
+    worksMetaDescription:
+      "همهٔ نمونه‌کارهای طراحی و مدل‌سازی سه‌بعدی جواهرات رضا احمدنیان؛ انگشتر، گردنبند، دستبند و جواهر.",
+    aboutMetaTitle: "درباره من | رضا احمدنیان",
+    aboutMetaDescription:
+      "دربارهٔ رضا احمدنیان، طراح جواهرات و مدل‌ساز سه‌بعدی با MatrixGold، Rhino و ZBrush.",
   },
   en: {
+    home: "Home",
     works: "Works",
+    allWorks: "All works",
     about: "About",
+    aboutMe: "About me",
     contact: "Contact",
     startProject: "Start a project",
+    viewWorks: "View works",
     scroll: "Scroll",
     selectedWorks: "Selected works",
     close: "Close",
     previous: "Previous",
     next: "Next",
+    previousWork: "Previous work",
+    nextWork: "Next work",
     viewWork: "View work",
+    viewDetails: "View details",
+    all: "All",
+    filterBy: "Filter by category",
+    noWorks: "No works in this category yet.",
+    services: "Design services",
+    process: "Process",
+    testimonials: "Kind words",
+    faq: "Frequently asked questions",
+    tools: "Tools",
+    moreAbout: "More about me",
+    backToWorks: "Back to all works",
+    menu: "Menu",
+    formName: "Your name",
+    formEmail: "Your email",
+    formType: "Project type",
+    formMessage: "Tell me about your project",
+    formSend: "Send by email",
+    formHint: "Submitting opens your email app with the message ready to send.",
+    formTypes: [
+      "Ring design",
+      "Jeweled piece design",
+      "3D CAD modeling",
+      "Something else",
+    ],
+    whatsapp: "WhatsApp",
+    telegram: "Telegram",
     studio: "Aurel Design Studio",
     rights: "All works reserved.",
     designOnly: "Jewelry design & 3D modeling",
     metaTitle: "Reza Ahmadnian | Jewelry Designer",
     metaDescription:
       "Portfolio of Reza Ahmadnian, jewelry designer — jewelry design and 3D CAD modeling in MatrixGold, Rhino and ZBrush for brands and private commissions.",
+    worksMetaTitle: "Works | Reza Ahmadnian",
+    worksMetaDescription:
+      "All jewelry design and 3D CAD works by Reza Ahmadnian — rings, necklaces, bracelets and jeweled pieces.",
+    aboutMetaTitle: "About me | Reza Ahmadnian",
+    aboutMetaDescription:
+      "About Reza Ahmadnian, jewelry designer and 3D modeler working in MatrixGold, Rhino and ZBrush.",
   },
 };

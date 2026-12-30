@@ -24,9 +24,29 @@ export const profile = defineType({
       type: "localizedText",
     }),
     defineField({
+      name: "heroImage",
+      title: "تصویر اصلی بالای صفحهٔ اصلی (هیرو)",
+      type: "localizedImage",
+      description:
+        "عکس یکی از کارهای خودتان را بگذارید. اگر خالی باشد، عکس اولین اثر منتخب صفحهٔ اصلی نشان داده می‌شود.",
+    }),
+    defineField({
+      name: "portrait",
+      title: "عکس پرتره (صفحهٔ درباره من)",
+      type: "localizedImage",
+    }),
+    defineField({
       name: "about",
-      title: "درباره من (دو خط)",
+      title: "معرفی کوتاه (صفحهٔ اصلی)",
       type: "localizedText",
+      description: "دو سه خط؛ در صفحهٔ اصلی نشان داده می‌شود.",
+    }),
+    defineField({
+      name: "aboutLong",
+      title: "درباره من کامل (صفحهٔ درباره من)",
+      type: "localizedText",
+      description:
+        "متن کامل بیوگرافی. هر پاراگراف را با یک خط خالی از پاراگراف بعدی جدا کنید.",
     }),
     defineField({
       name: "tools",
@@ -36,12 +56,15 @@ export const profile = defineType({
       description: "مثلاً: MatrixGold، Rhino، ZBrush",
     }),
     defineField({
-      name: "heroImage",
-      title: "تصویر اصلی (هیرو)",
-      type: "localizedImage",
+      name: "processSteps",
+      title: "مراحل روند کار",
+      type: "array",
+      of: [{ type: "localizedText" }],
+      description:
+        "هر مرحله یک متن دوزبانه. اگر خالی باشد، مراحل پیش‌فرض سایت نشان داده می‌شوند.",
     }),
   ],
   preview: {
-    select: { title: "name.fa", subtitle: "role.fa" },
+    select: { title: "name.fa", subtitle: "role.fa", media: "portrait" },
   },
 });

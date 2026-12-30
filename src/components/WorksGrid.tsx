@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Dictionary } from "@/lib/dictionary";
+import { workLabels } from "@/lib/tags";
 import type { Locale, Work } from "@/lib/types";
 
 function pad(n: number): string {
@@ -19,20 +21,33 @@ export default function WorksGrid({
   works: Work[];
   dict: Dictionary;
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [open, setOpen] = useState<{ work: number; image: number } | null>(
+    null,
+  );
   const gridRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
-  const close = useCallback(() => setOpenIndex(null), []);
+  const close = useCallback(() => setOpen(null), []);
+
+  /** Step through views of a work first, then move to the next work. */
   const step = useCallback(
     (delta: number) => {
-      setOpenIndex((current) =>
-        current === null
-          ? current
-          : (current + delta + works.length) % works.length,
-      );
+      setOpen((current) => {
+        if (current === null || works.length === 0) return current;
+        const work = works[current.work];
+        const image = current.image + delta;
+        if (image >= 0 && image < work.gallery.length) {
+          return { work: current.work, image };
+        }
+        const nextWork =
+          (current.work + delta + works.length) % works.length;
+        return {
+          work: nextWork,
+          image: delta > 0 ? 0 : works[nextWork].gallery.length - 1,
+        };
+      });
     },
-    [works.length],
+    [works],
   );
 
   // Reveal-on-scroll: transform/opacity only, content is never removed.
@@ -49,18 +64,21 @@ export default function WorksGrid({
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" },
     );
     for (const item of items) {
-      item.classList.add("is-hidden");
-      observer.observe(item);
+      const rect = item.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.92) {
+        item.classList.add("is-hidden");
+        observer.observe(item);
+      }
     }
     return () => observer.disconnect();
   }, [works]);
 
   // Lightbox: keyboard, scroll lock, initial focus.
   useEffect(() => {
-    if (openIndex === null) return;
+    if (open === null) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") close();
       if (event.key === "ArrowRight") step(locale === "fa" ? -1 : 1);
@@ -74,39 +92,52 @@ export default function WorksGrid({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [openIndex, close, step, locale]);
+  }, [open, close, step, locale]);
 
-  const active = openIndex !== null ? works[openIndex] : null;
+  const active = open !== null ? works[open.work] : null;
+  const activeImage =
+    active && open !== null ? active.gallery[open.image] : null;
 
   return (
     <>
       <div className="works" ref={gridRef}>
-        {works.map((work, index) => (
-          <button
-            key={work.id}
-            type="button"
-            className="work reveal"
-            onClick={() => setOpenIndex(index)}
-            aria-label={`${dict.viewWork}: ${work.title[locale]}`}
-          >
-            <span className="work-media">
-              <Image
-                src={work.image}
-                alt={work.imageAlt[locale]}
-                fill
-                sizes="(max-width: 760px) 92vw, (max-width: 1200px) 55vw, 760px"
-              />
-            </span>
-            <span className="work-caption">
-              <span className="work-num">{pad(index + 1)}</span>
-              <span className="work-title">{work.title[locale]}</span>
-              <span className="work-cat">{work.category[locale]}</span>
-            </span>
-          </button>
-        ))}
+        {works.map((work, index) => {
+          const labels = workLabels(work, locale);
+          return (
+            <article key={work.id} className="work reveal">
+              <button
+                type="button"
+                className="work-media-button"
+                onClick={() => setOpen({ work: index, image: 0 })}
+                aria-label={`${dict.viewWork}: ${work.title[locale]}`}
+              >
+                <span className="work-media">
+                  <Image
+                    src={work.image}
+                    alt={work.imageAlt[locale]}
+                    fill
+                    sizes="(max-width: 760px) 92vw, (max-width: 1200px) 55vw, 760px"
+                  />
+                </span>
+              </button>
+              <div className="work-caption">
+                <span className="work-num">{pad(index + 1)}</span>
+                <Link
+                  className="work-title"
+                  href={`/${locale}/works/${work.slug}`}
+                >
+                  {work.title[locale]}
+                </Link>
+                <span className="work-cat">
+                  {[...labels, work.year].filter(Boolean).join(" · ")}
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
 
-      {active && openIndex !== null && (
+      {active && activeImage && open !== null && (
         <div
           className="lightbox"
           role="dialog"
@@ -116,7 +147,9 @@ export default function WorksGrid({
         >
           <div className="lightbox-top">
             <span>
-              {pad(openIndex + 1)} / {pad(works.length)}
+              {pad(open.work + 1)} / {pad(works.length)}
+              {active.gallery.length > 1 &&
+                ` — ${pad(open.image + 1)} / ${pad(active.gallery.length)}`}
             </span>
             <button
               ref={closeRef}
@@ -142,9 +175,9 @@ export default function WorksGrid({
               {/* Plain img: the lightbox shows the full frame, any aspect. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                key={active.id}
-                src={active.image}
-                alt={active.imageAlt[locale]}
+                key={activeImage.src}
+                src={activeImage.src}
+                alt={activeImage.alt[locale]}
               />
             </figure>
 
@@ -158,13 +191,43 @@ export default function WorksGrid({
             </button>
           </div>
 
+          {active.gallery.length > 1 && (
+            <div
+              className="lightbox-thumbs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {active.gallery.map((image, imageIndex) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  className={imageIndex === open.image ? "is-active" : ""}
+                  onClick={() => setOpen({ work: open.work, image: imageIndex })}
+                  aria-label={`${active.title[locale]} — ${imageIndex + 1}`}
+                  aria-current={imageIndex === open.image}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={image.src} alt="" />
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
             <h3 className="lightbox-title">{active.title[locale]}</h3>
-            <p className="lightbox-line">{active.line[locale]}</p>
+            {active.line[locale] && (
+              <p className="lightbox-line">{active.line[locale]}</p>
+            )}
             <p className="lightbox-meta">
-              {active.category[locale]}
-              {active.year ? ` — ${active.year}` : ""}
+              {[...workLabels(active, locale), active.year]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
+            <Link
+              className="lightbox-details"
+              href={`/${locale}/works/${active.slug}`}
+            >
+              {dict.viewDetails} ↗
+            </Link>
           </div>
         </div>
       )}

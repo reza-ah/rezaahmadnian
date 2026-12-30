@@ -1,3 +1,4 @@
+import { faq, service, testimonial } from "./extras";
 import { localizedImage, localizedString, localizedText } from "./localized";
 import { profile } from "./profile";
 import { project } from "./project";
@@ -9,5 +10,8 @@ export const schemaTypes = [
   localizedImage,
   profile,
   project,
+  service,
+  testimonial,
+  faq,
   siteSettings,
 ];

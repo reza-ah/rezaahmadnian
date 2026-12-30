@@ -1,0 +1,95 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+
+import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import { SectionHead, ServicesSection } from "@/components/Sections";
+import { getSiteContent } from "@/lib/content";
+import { dictionary } from "@/lib/dictionary";
+import { pageMetadata } from "@/lib/metadata";
+import { isLocale } from "@/lib/types";
+
+export const revalidate = 60;
+export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const dict = dictionary[locale];
+  const content = await getSiteContent();
+  return pageMetadata({
+    locale,
+    path: "/about",
+    title: dict.aboutMetaTitle,
+    description: dict.aboutMetaDescription,
+    image: content.profile.portrait || undefined,
+  });
+}
+
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const dict = dictionary[locale];
+  const content = await getSiteContent();
+  const { profile } = content;
+  const paragraphs = (profile.aboutLong[locale] || profile.about[locale])
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  return (
+    <PageShell locale={locale} dict={dict} content={content}>
+      <section className="section page-top" aria-label={dict.aboutMe}>
+        <div className="wrap">
+          <SectionHead title={dict.aboutMe} />
+          <div className={`about-layout${profile.portrait ? "" : " no-portrait"}`}>
+            {profile.portrait && (
+              <figure className="portrait">
+                <Image
+                  src={profile.portrait}
+                  alt={profile.portraitAlt[locale]}
+                  fill
+                  priority
+                  sizes="(max-width: 860px) 92vw, 520px"
+                />
+              </figure>
+            )}
+            <Reveal>
+              <p className="hero-role">{profile.role[locale]}</p>
+              <h1 className="page-name">{profile.name[locale]}</h1>
+              {paragraphs.map((paragraph, index) => (
+                <p key={index} className="about-paragraph reveal">
+                  {paragraph}
+                </p>
+              ))}
+              <div className="about-tools reveal">
+                <span className="about-tools-label">{dict.tools}</span>
+                <span className="hero-tools">
+                  {profile.tools.map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </span>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <ServicesSection
+        locale={locale}
+        dict={dict}
+        services={content.services}
+        processSteps={profile.processSteps}
+      />
+    </PageShell>
+  );
+}

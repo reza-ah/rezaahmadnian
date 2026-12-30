@@ -29,15 +29,25 @@ export function getSanityClient(): SanityClient | null {
   return client;
 }
 
-export function urlForImage(source: SanityImageSource): string | null {
+/**
+ * Build a Sanity image URL. When width+height are given, the crop and
+ * hotspot set in the Studio are honored (fit=crop around the hotspot).
+ */
+export function urlForImage(
+  source: SanityImageSource,
+  size?: { width: number; height?: number },
+): string | null {
   const sanityClient = getSanityClient();
   if (!sanityClient || !source) return null;
   try {
-    return imageUrlBuilder(sanityClient)
+    let builder = imageUrlBuilder(sanityClient)
       .image(source)
-      .width(1600)
-      .auto("format")
-      .url();
+      .width(size?.width ?? 1600)
+      .auto("format");
+    if (size?.height) {
+      builder = builder.height(size.height).fit("crop");
+    }
+    return builder.url();
   } catch {
     return null;
   }

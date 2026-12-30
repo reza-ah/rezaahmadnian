@@ -1,6 +1,8 @@
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Profile, SiteSettings } from "@/lib/types";
 
+import ContactForm from "./ContactForm";
+
 export default function Footer({
   locale,
   profile,
@@ -26,15 +28,29 @@ export default function Footer({
           {dict.startProject} <span className="arrow">↗</span>
         </a>
 
-        <nav className="footer-links" aria-label={dict.contact}>
-          <a href={`mailto:${settings.email}`}>{settings.email}</a>
-          <a href={settings.instagramUrl} target="_blank" rel="noreferrer">
-            Instagram
-          </a>
-          <a href={settings.studioUrl} target="_blank" rel="noreferrer">
-            {dict.studio}
-          </a>
-        </nav>
+        <div className="footer-grid">
+          <ContactForm locale={locale} dict={dict} email={settings.email} />
+
+          <nav className="footer-links" aria-label={dict.contact}>
+            <a href={`mailto:${settings.email}`}>{settings.email}</a>
+            <a href={settings.instagramUrl} target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            {settings.whatsappUrl && (
+              <a href={settings.whatsappUrl} target="_blank" rel="noreferrer">
+                {dict.whatsapp}
+              </a>
+            )}
+            {settings.telegramUrl && (
+              <a href={settings.telegramUrl} target="_blank" rel="noreferrer">
+                {dict.telegram}
+              </a>
+            )}
+            <a href={settings.studioUrl} target="_blank" rel="noreferrer">
+              {dict.studio}
+            </a>
+          </nav>
+        </div>
 
         <div className="footer-base">
           <span>

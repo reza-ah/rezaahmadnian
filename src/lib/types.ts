@@ -3,6 +3,9 @@ export type Locale = "fa" | "en";
 export const locales: Locale[] = ["fa", "en"];
 export const defaultLocale: Locale = "fa";
 
+/** Cookie that remembers the visitor's language choice. */
+export const localeCookie = "reza-locale";
+
 export function isLocale(value: string): value is Locale {
   return value === "fa" || value === "en";
 }
@@ -12,36 +15,86 @@ export interface LocalizedString {
   en: string;
 }
 
+export interface WorkImage {
+  src: string;
+  alt: LocalizedString;
+}
+
 export interface Work {
   id: string;
+  /** URL slug for the shareable detail page. */
+  slug: string;
   title: LocalizedString;
+  /** User-written description; empty string when not written yet. */
   line: LocalizedString;
+  /** Predefined tag values (see src/lib/tags.ts). */
+  tags: string[];
+  /** Legacy free-text category, only a fallback label when tags is empty. */
   category: LocalizedString;
   year?: string;
+  /** Main image (first gallery image). */
   image: string;
   imageAlt: LocalizedString;
+  /** All views: main image first, then gallery images. */
+  gallery: WorkImage[];
+  featured: boolean;
+  featuredOrder: number;
+  order: number;
 }
 
 export interface Profile {
   name: LocalizedString;
   role: LocalizedString;
   heroLine: LocalizedString;
+  /** Short intro shown on the homepage. */
   about: LocalizedString;
+  /** Fuller biography for the About page. */
+  aboutLong: LocalizedString;
   tools: string[];
+  /** Process steps shown on About / services; editable in Sanity. */
+  processSteps: LocalizedString[];
+  /** Hero image URL; empty when the user has not uploaded one yet. */
   heroImage: string;
   heroImageAlt: LocalizedString;
+  /** Portrait photo for the About page; empty when not uploaded. */
+  portrait: string;
+  portraitAlt: LocalizedString;
 }
 
 export interface SiteSettings {
   email: string;
   instagramUrl: string;
   studioUrl: string;
+  whatsappUrl: string;
+  telegramUrl: string;
+}
+
+export interface Service {
+  id: string;
+  title: LocalizedString;
+  description: LocalizedString;
+}
+
+export interface Testimonial {
+  id: string;
+  quote: LocalizedString;
+  author: string;
+  role: LocalizedString;
+}
+
+export interface Faq {
+  id: string;
+  question: LocalizedString;
+  answer: LocalizedString;
 }
 
 export interface SiteContent {
   profile: Profile;
   works: Work[];
   settings: SiteSettings;
+  services: Service[];
+  testimonials: Testimonial[];
+  faqs: Faq[];
   /** True when content came from Sanity, false for built-in placeholders. */
   fromSanity: boolean;
 }

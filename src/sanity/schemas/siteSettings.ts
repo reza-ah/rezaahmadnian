@@ -18,9 +18,22 @@ export const siteSettings = defineType({
       type: "url",
     }),
     defineField({
+      name: "whatsappUrl",
+      title: "لینک واتساپ",
+      type: "url",
+      description: "مثلاً https://wa.me/98912… — اگر خالی باشد نشان داده نمی‌شود.",
+    }),
+    defineField({
+      name: "telegramUrl",
+      title: "لینک تلگرام",
+      type: "url",
+      description: "مثلاً https://t.me/username — اگر خالی باشد نشان داده نمی‌شود.",
+    }),
+    defineField({
       name: "studioUrl",
       title: "لینک استودیو آرل دیزاین",
       type: "url",
+      description: "باید https://aureldesign.ir باشد.",
       initialValue: "https://aureldesign.ir",
     }),
   ],

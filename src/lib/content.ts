@@ -1,34 +1,54 @@
+import { defaultFaqs, defaultProcess, defaultServices } from "./defaults";
 import {
+  placeholderHeroImage,
   placeholderProfile,
   placeholderSettings,
   placeholderWorks,
 } from "./placeholder";
 import { getSanityClient, urlForImage } from "./sanity";
+import { isKnownTag } from "./tags";
 import type {
+  Faq,
   LocalizedString,
   Profile,
+  Service,
   SiteContent,
   SiteSettings,
+  Testimonial,
   Work,
+  WorkImage,
 } from "./types";
 
 /**
  * Content layer.
- * When Sanity env vars are set, content is read from Sanity and merged
- * over the placeholders field-by-field, so a half-filled Studio never
- * breaks the page. When Sanity is not configured (or unreachable),
- * the built-in placeholder content is used.
+ * When Sanity is configured, real content is read from Sanity.
+ * Profile/settings fields fall back to sensible defaults so a
+ * half-filled Studio never breaks the page — but WORKS never inherit
+ * placeholder text: an empty description/category stays empty.
+ * Placeholder works appear only when Sanity is unconfigured, empty,
+ * or unreachable.
  */
 
 const CONTENT_QUERY = /* groq */ `{
   "profile": *[_type == "profile"][0]{
-    name, role, heroLine, about, tools, heroImage
+    name, role, heroLine, about, aboutLong, tools, processSteps,
+    heroImage, portrait
   },
   "works": *[_type == "project"] | order(order asc, _createdAt asc){
-    _id, title, line, category, year, image
+    _id, title, "slug": slug.current, line, tags, category, year,
+    image, gallery, featured, featuredOrder, order
   },
   "settings": *[_type == "siteSettings"][0]{
-    email, instagramUrl, studioUrl
+    email, instagramUrl, studioUrl, whatsappUrl, telegramUrl
+  },
+  "services": *[_type == "service"] | order(order asc, _createdAt asc){
+    _id, title, description
+  },
+  "testimonials": *[_type == "testimonial"] | order(order asc, _createdAt asc){
+    _id, quote, author, role
+  },
+  "faqs": *[_type == "faq"] | order(order asc, _createdAt asc){
+    _id, question, answer
   }
 }`;
 
@@ -37,30 +57,63 @@ interface SanityLocalized {
   en?: string;
 }
 
+interface SanityImage {
+  asset?: unknown;
+  alt?: SanityLocalized;
+}
+
 interface SanityContentResult {
   profile?: {
     name?: SanityLocalized;
     role?: SanityLocalized;
     heroLine?: SanityLocalized;
     about?: SanityLocalized;
+    aboutLong?: SanityLocalized;
     tools?: string[];
-    heroImage?: { asset?: unknown; alt?: SanityLocalized };
+    processSteps?: SanityLocalized[];
+    heroImage?: SanityImage;
+    portrait?: SanityImage;
   } | null;
   works?: Array<{
     _id: string;
     title?: SanityLocalized;
+    slug?: string;
     line?: SanityLocalized;
+    tags?: string[];
     category?: SanityLocalized;
     year?: string;
-    image?: { asset?: unknown; alt?: SanityLocalized };
+    image?: SanityImage;
+    gallery?: SanityImage[];
+    featured?: boolean;
+    featuredOrder?: number;
+    order?: number;
   }> | null;
   settings?: {
     email?: string;
     instagramUrl?: string;
     studioUrl?: string;
+    whatsappUrl?: string;
+    telegramUrl?: string;
   } | null;
+  services?: Array<{
+    _id: string;
+    title?: SanityLocalized;
+    description?: SanityLocalized;
+  }> | null;
+  testimonials?: Array<{
+    _id: string;
+    quote?: SanityLocalized;
+    author?: string;
+    role?: SanityLocalized;
+  }> | null;
+  faqs?: Array<{
+    _id: string;
+    question?: SanityLocalized;
+    answer?: SanityLocalized;
+  }> | null;
 }
 
+/** Merge over a fallback (profile/settings only — never works). */
 function mergeLocalized(
   fallback: LocalizedString,
   value?: SanityLocalized | null,
@@ -72,39 +125,115 @@ function mergeLocalized(
   };
 }
 
+/** Exactly what the user wrote; empty stays empty. */
+function plainLocalized(value?: SanityLocalized | null): LocalizedString {
+  return {
+    fa: value?.fa?.trim() ?? "",
+    en: value?.en?.trim() ?? "",
+  };
+}
+
+/** Title-like fields: fall back to the other language, never to fake copy. */
+function titleLocalized(value?: SanityLocalized | null): LocalizedString {
+  const fa = value?.fa?.trim() ?? "";
+  const en = value?.en?.trim() ?? "";
+  return { fa: fa || en, en: en || fa };
+}
+
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function mapImage(
+  image: SanityImage | undefined,
+  fallbackAlt: LocalizedString,
+): WorkImage | null {
+  if (!image?.asset) return null;
+  const src = urlForImage(image as never, { width: 1800 });
+  if (!src) return null;
+  const alt = plainLocalized(image.alt);
+  return {
+    src,
+    alt: { fa: alt.fa || fallbackAlt.fa, en: alt.en || fallbackAlt.en },
+  };
+}
+
 function mapProfile(raw: SanityContentResult["profile"]): Profile {
   if (!raw) return placeholderProfile;
-  const heroImage = raw.heroImage
-    ? urlForImage(raw.heroImage as never)
+  const heroImage = raw.heroImage?.asset
+    ? urlForImage(raw.heroImage as never, { width: 2200 })
     : null;
+  const portrait = raw.portrait?.asset
+    ? urlForImage(raw.portrait as never, { width: 1200, height: 1500 })
+    : null;
+  const processSteps = (raw.processSteps ?? [])
+    .map((step) => plainLocalized(step))
+    .filter((step) => step.fa || step.en);
   return {
     name: mergeLocalized(placeholderProfile.name, raw.name),
     role: mergeLocalized(placeholderProfile.role, raw.role),
     heroLine: mergeLocalized(placeholderProfile.heroLine, raw.heroLine),
     about: mergeLocalized(placeholderProfile.about, raw.about),
+    aboutLong: mergeLocalized(placeholderProfile.aboutLong, raw.aboutLong),
     tools:
       raw.tools && raw.tools.length > 0 ? raw.tools : placeholderProfile.tools,
-    heroImage: heroImage || placeholderProfile.heroImage,
+    processSteps: processSteps.length > 0 ? processSteps : defaultProcess,
+    heroImage: heroImage ?? "",
     heroImageAlt: mergeLocalized(
       placeholderProfile.heroImageAlt,
       raw.heroImage?.alt,
+    ),
+    portrait: portrait ?? "",
+    portraitAlt: mergeLocalized(
+      placeholderProfile.portraitAlt,
+      raw.portrait?.alt,
     ),
   };
 }
 
 function mapWorks(raw: SanityContentResult["works"]): Work[] {
   if (!raw || raw.length === 0) return placeholderWorks;
+  const usedSlugs = new Set<string>();
   return raw.map((work, index) => {
-    const fallback = placeholderWorks[index % placeholderWorks.length];
-    const image = work.image ? urlForImage(work.image as never) : null;
+    const title = titleLocalized(work.title);
+    let slug =
+      slugify(work.slug ?? "") || slugify(title.en) || slugify(work._id);
+    if (!slug) slug = `work-${index + 1}`;
+    if (usedSlugs.has(slug)) slug = `${slug}-${index + 1}`;
+    usedSlugs.add(slug);
+
+    const gallery: WorkImage[] = [];
+    const main = mapImage(work.image, title);
+    if (main) gallery.push(main);
+    for (const extra of work.gallery ?? []) {
+      const mapped = mapImage(extra, title);
+      if (mapped && !gallery.some((g) => g.src === mapped.src)) {
+        gallery.push(mapped);
+      }
+    }
+    if (gallery.length === 0) {
+      gallery.push({ src: placeholderHeroImage, alt: title });
+    }
+
     return {
       id: work._id,
-      title: mergeLocalized(fallback.title, work.title),
-      line: mergeLocalized(fallback.line, work.line),
-      category: mergeLocalized(fallback.category, work.category),
-      year: work.year,
-      image: image || fallback.image,
-      imageAlt: mergeLocalized(fallback.imageAlt, work.image?.alt),
+      slug,
+      title,
+      line: plainLocalized(work.line),
+      tags: (work.tags ?? []).filter(isKnownTag),
+      category: plainLocalized(work.category),
+      year: work.year?.trim() || undefined,
+      image: gallery[0].src,
+      imageAlt: gallery[0].alt,
+      gallery,
+      featured: work.featured === true,
+      featuredOrder: work.featuredOrder ?? 99,
+      order: work.order ?? index + 1,
     };
   });
 }
@@ -115,19 +244,62 @@ function mapSettings(raw: SanityContentResult["settings"]): SiteSettings {
     email: raw.email?.trim() || placeholderSettings.email,
     instagramUrl: raw.instagramUrl?.trim() || placeholderSettings.instagramUrl,
     studioUrl: raw.studioUrl?.trim() || placeholderSettings.studioUrl,
+    whatsappUrl: raw.whatsappUrl?.trim() ?? "",
+    telegramUrl: raw.telegramUrl?.trim() ?? "",
+  };
+}
+
+function mapServices(raw: SanityContentResult["services"]): Service[] {
+  const services = (raw ?? [])
+    .map((service) => ({
+      id: service._id,
+      title: titleLocalized(service.title),
+      description: plainLocalized(service.description),
+    }))
+    .filter((service) => service.title.fa || service.title.en);
+  return services.length > 0 ? services : defaultServices;
+}
+
+function mapTestimonials(
+  raw: SanityContentResult["testimonials"],
+): Testimonial[] {
+  // No defaults: only real entries from Sanity are ever shown.
+  return (raw ?? [])
+    .map((item) => ({
+      id: item._id,
+      quote: plainLocalized(item.quote),
+      author: item.author?.trim() ?? "",
+      role: plainLocalized(item.role),
+    }))
+    .filter((item) => (item.quote.fa || item.quote.en) && item.author);
+}
+
+function mapFaqs(raw: SanityContentResult["faqs"]): Faq[] {
+  const faqs = (raw ?? [])
+    .map((item) => ({
+      id: item._id,
+      question: titleLocalized(item.question),
+      answer: plainLocalized(item.answer),
+    }))
+    .filter((item) => item.question.fa || item.question.en);
+  return faqs.length > 0 ? faqs : defaultFaqs;
+}
+
+function placeholderContent(): SiteContent {
+  return {
+    profile: placeholderProfile,
+    works: placeholderWorks,
+    settings: placeholderSettings,
+    services: defaultServices,
+    testimonials: [],
+    faqs: defaultFaqs,
+    fromSanity: false,
   };
 }
 
 export async function getSiteContent(): Promise<SiteContent> {
   const client = getSanityClient();
-  if (!client) {
-    return {
-      profile: placeholderProfile,
-      works: placeholderWorks,
-      settings: placeholderSettings,
-      fromSanity: false,
-    };
-  }
+  if (!client) return placeholderContent();
 
   try {
     const result = await client.fetch<SanityContentResult>(CONTENT_QUERY);
@@ -135,17 +307,45 @@ export async function getSiteContent(): Promise<SiteContent> {
       profile: mapProfile(result?.profile),
       works: mapWorks(result?.works),
       settings: mapSettings(result?.settings),
+      services: mapServices(result?.services),
+      testimonials: mapTestimonials(result?.testimonials),
+      faqs: mapFaqs(result?.faqs),
       fromSanity: true,
     };
   } catch {
     // Sanity unreachable or misconfigured: never break the page.
-    return {
-      profile: placeholderProfile,
-      works: placeholderWorks,
-      settings: placeholderSettings,
-      fromSanity: false,
-    };
+    return placeholderContent();
   }
+}
+
+/**
+ * Homepage selection: works the user marked «نمایش در صفحهٔ اصلی»,
+ * in featuredOrder. Until any work is marked, the first works show
+ * so the homepage is never empty.
+ */
+export function featuredWorks(works: Work[], limit = 6): Work[] {
+  const featured = works
+    .filter((work) => work.featured)
+    .sort((a, b) => a.featuredOrder - b.featuredOrder || a.order - b.order);
+  return (featured.length > 0 ? featured : works).slice(0, limit);
+}
+
+/**
+ * Hero image priority: the user's uploaded hero image, then the first
+ * featured work's image (their own work), then the placeholder graphic.
+ */
+export function heroImageFor(content: SiteContent): {
+  src: string;
+  alt: LocalizedString;
+} {
+  if (content.profile.heroImage) {
+    return { src: content.profile.heroImage, alt: content.profile.heroImageAlt };
+  }
+  const first = featuredWorks(content.works, 1)[0];
+  if (first && content.fromSanity) {
+    return { src: first.image, alt: first.imageAlt };
+  }
+  return { src: placeholderHeroImage, alt: content.profile.heroImageAlt };
 }
 
 export const siteUrl = (

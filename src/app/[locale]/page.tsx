@@ -1,12 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
-import TopBar from "@/components/TopBar";
+import PageShell from "@/components/PageShell";
+import Reveal from "@/components/Reveal";
+import {
+  FaqSection,
+  SectionHead,
+  ServicesSection,
+  TestimonialsSection,
+} from "@/components/Sections";
 import WorksGrid from "@/components/WorksGrid";
-import { getSiteContent, siteUrl } from "@/lib/content";
+import {
+  featuredWorks,
+  getSiteContent,
+  heroImageFor,
+  siteUrl,
+} from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
+import { pageMetadata } from "@/lib/metadata";
 import { isLocale, type Locale } from "@/lib/types";
 
 /** Refresh Sanity content at most once a minute (ISR), so newly
@@ -22,46 +35,20 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = dictionary[locale];
-
-  return {
+  const content = await getSiteContent();
+  return pageMetadata({
+    locale,
+    path: "",
     title: dict.metaTitle,
     description: dict.metaDescription,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        fa: "/fa",
-        en: "/en",
-        "x-default": "/fa",
-      },
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "fa" ? "fa_IR" : "en_US",
-      alternateLocale: locale === "fa" ? ["en_US"] : ["fa_IR"],
-      url: `${siteUrl}/${locale}`,
-      siteName: "Reza Ahmadnian",
-      title: dict.metaTitle,
-      description: dict.metaDescription,
-      images: [
-        {
-          url: "/images/og.png",
-          width: 1200,
-          height: 630,
-          alt: dict.metaTitle,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.metaTitle,
-      description: dict.metaDescription,
-      images: ["/images/og.png"],
-    },
-    robots: { index: true, follow: true },
-  };
+    image: heroImageFor(content).src,
+  });
 }
 
-function personJsonLd(locale: Locale, content: Awaited<ReturnType<typeof getSiteContent>>) {
+function personJsonLd(
+  locale: Locale,
+  content: Awaited<ReturnType<typeof getSiteContent>>,
+) {
   const { profile, settings } = content;
   return {
     "@context": "https://schema.org",
@@ -73,11 +60,7 @@ function personJsonLd(locale: Locale, content: Awaited<ReturnType<typeof getSite
     url: `${siteUrl}/${locale}`,
     email: settings.email,
     sameAs: [settings.instagramUrl, settings.studioUrl],
-    knowsAbout: [
-      "Jewelry design",
-      "Jewelry CAD modeling",
-      ...profile.tools,
-    ],
+    knowsAbout: ["Jewelry design", "Jewelry CAD modeling", ...profile.tools],
   };
 }
 
@@ -90,47 +73,62 @@ export default async function HomePage({
   if (!isLocale(locale)) notFound();
   const dict = dictionary[locale];
   const content = await getSiteContent();
-  const { profile, works, settings } = content;
+  const { profile } = content;
+  const selected = featuredWorks(content.works);
 
   return (
-    <>
+    <PageShell locale={locale} dict={dict} content={content}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(personJsonLd(locale, content)),
         }}
       />
-      <TopBar locale={locale} name={profile.name[locale]} />
-      <main>
-        <Hero locale={locale} profile={profile} dict={dict} />
-
-        <section className="section" id="works" aria-label={dict.selectedWorks}>
-          <div className="wrap">
-            <div className="section-head">
-              <h2 className="section-title">{dict.selectedWorks}</h2>
-              <span className="section-count">
-                {String(works.length).padStart(2, "0")}
-              </span>
-            </div>
-            <WorksGrid locale={locale} works={works} dict={dict} />
-          </div>
-        </section>
-
-        <section className="section about" id="about" aria-label={dict.about}>
-          <div className="wrap">
-            <div className="section-head">
-              <h2 className="section-title">{dict.about}</h2>
-            </div>
-            <p className="about-text">{profile.about[locale]}</p>
-          </div>
-        </section>
-      </main>
-      <Footer
+      <Hero
         locale={locale}
         profile={profile}
-        settings={settings}
         dict={dict}
+        image={heroImageFor(content)}
       />
-    </>
+
+      <section className="section" id="works" aria-label={dict.selectedWorks}>
+        <div className="wrap">
+          <SectionHead title={dict.selectedWorks} count={selected.length} />
+          <WorksGrid locale={locale} works={selected} dict={dict} />
+          <div className="section-more">
+            <Link className="btn btn-ghost" href={`/${locale}/works`}>
+              {dict.allWorks} ↗
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section about" aria-label={dict.about}>
+        <div className="wrap">
+          <SectionHead title={dict.about} />
+          <Reveal>
+            <p className="about-text reveal">{profile.about[locale]}</p>
+            <div className="section-more reveal">
+              <Link className="btn btn-ghost" href={`/${locale}/about`}>
+                {dict.moreAbout} ↗
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <ServicesSection
+        locale={locale}
+        dict={dict}
+        services={content.services}
+        processSteps={profile.processSteps}
+      />
+      <TestimonialsSection
+        locale={locale}
+        dict={dict}
+        testimonials={content.testimonials}
+      />
+      <FaqSection locale={locale} dict={dict} faqs={content.faqs} />
+    </PageShell>
   );
 }
