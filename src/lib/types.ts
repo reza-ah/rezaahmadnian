@@ -18,6 +18,8 @@ export interface LocalizedString {
 export interface WorkImage {
   src: string;
   alt: LocalizedString;
+  /** Sanity LQIP data URI for blur-up placeholders, when available. */
+  blurDataURL?: string;
 }
 
 export interface Work {

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
-import { SectionHead, ServicesSection } from "@/components/Sections";
+import { ServicesSection } from "@/components/Sections";
 import { getSiteContent, heroImageFor } from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
 import { pageMetadata } from "@/lib/metadata";
@@ -50,7 +50,9 @@ export default async function AboutPage({
     <PageShell locale={locale} dict={dict} content={content}>
       <section className="section page-top" aria-label={dict.aboutMe}>
         <div className="wrap">
-          <SectionHead title={dict.aboutMe} />
+          <p className="section-eyebrow" aria-hidden="true">
+            {dict.aboutMe}
+          </p>
           <div className="about-layout">
             <figure className="portrait">
               <Image

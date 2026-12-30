@@ -1,12 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Work } from "@/lib/types";
 
-/** Detail-page gallery: large view + thumbnails for every view. */
+function pad(n: number): string {
+  return String(n).padStart(2, "0");
+}
+
+/**
+ * Detail-page gallery: large contained view (whole piece, never
+ * clipped) + thumbnails. Clicking the main image opens the lightbox
+ * for full-screen viewing of every view.
+ */
 export default function WorkGallery({
   locale,
   dict,
@@ -17,25 +25,56 @@ export default function WorkGallery({
   work: Work;
 }) {
   const [index, setIndex] = useState(0);
+  const [lightbox, setLightbox] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const active = work.gallery[index] ?? work.gallery[0];
 
-  const step = (delta: number) =>
-    setIndex(
-      (current) =>
-        (current + delta + work.gallery.length) % work.gallery.length,
-    );
+  const step = useCallback(
+    (delta: number) =>
+      setIndex(
+        (current) =>
+          (current + delta + work.gallery.length) % work.gallery.length,
+      ),
+    [work.gallery.length],
+  );
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLightbox(false);
+      if (event.key === "ArrowRight") step(locale === "fa" ? -1 : 1);
+      if (event.key === "ArrowLeft") step(locale === "fa" ? 1 : -1);
+    };
+    document.addEventListener("keydown", onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [lightbox, step, locale]);
 
   return (
     <div className="detail-gallery">
       <figure className="detail-main">
-        <Image
-          key={active.src}
-          src={active.src}
-          alt={active.alt[locale]}
-          fill
-          priority={index === 0}
-          sizes="(max-width: 980px) 92vw, 900px"
-        />
+        <button
+          type="button"
+          className="detail-main-button"
+          onClick={() => setLightbox(true)}
+          aria-label={`${dict.viewWork}: ${work.title[locale]}`}
+        >
+          <Image
+            key={active.src}
+            src={active.src}
+            alt={active.alt[locale]}
+            fill
+            priority={index === 0}
+            sizes="(max-width: 980px) 92vw, 760px"
+            placeholder={active.blurDataURL ? "blur" : "empty"}
+            blurDataURL={active.blurDataURL}
+          />
+        </button>
         {work.gallery.length > 1 && (
           <>
             <button
@@ -54,6 +93,9 @@ export default function WorkGallery({
             >
               <span className="chev">›</span>
             </button>
+            <span className="detail-counter" dir="ltr">
+              {pad(index + 1)} / {pad(work.gallery.length)}
+            </span>
           </>
         )}
       </figure>
@@ -72,10 +114,107 @@ export default function WorkGallery({
                 src={image.src}
                 alt=""
                 fill
-                sizes="120px"
+                sizes="96px"
+                placeholder={image.blurDataURL ? "blur" : "empty"}
+                blurDataURL={image.blurDataURL}
               />
             </button>
           ))}
+        </div>
+      )}
+
+      {lightbox && (
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={work.title[locale]}
+          onClick={() => setLightbox(false)}
+        >
+          <div className="lightbox-top">
+            <span dir="ltr" className="lightbox-counter">
+              {pad(index + 1)} / {pad(work.gallery.length)}
+            </span>
+            <button
+              ref={closeRef}
+              type="button"
+              className="lightbox-close"
+              onClick={() => setLightbox(false)}
+            >
+              {dict.close} ✕
+            </button>
+          </div>
+
+          <div className="lightbox-stage" onClick={(e) => e.stopPropagation()}>
+            {work.gallery.length > 1 && (
+              <button
+                type="button"
+                className="lightbox-nav prev"
+                onClick={() => step(-1)}
+                aria-label={dict.previous}
+              >
+                <span className="chev">‹</span>
+              </button>
+            )}
+
+            <figure className="lightbox-figure">
+              {/* Plain img: full frame at natural aspect in the lightbox. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                key={active.src}
+                src={active.src}
+                alt={active.alt[locale]}
+                style={
+                  active.blurDataURL
+                    ? {
+                        backgroundImage: `url(${active.blurDataURL})`,
+                        backgroundSize: "cover",
+                        backgroundPosition: "center",
+                      }
+                    : undefined
+                }
+              />
+            </figure>
+
+            {work.gallery.length > 1 && (
+              <button
+                type="button"
+                className="lightbox-nav next"
+                onClick={() => step(1)}
+                aria-label={dict.next}
+              >
+                <span className="chev">›</span>
+              </button>
+            )}
+          </div>
+
+          {work.gallery.length > 1 && (
+            <div
+              className="lightbox-thumbs"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {work.gallery.map((image, imageIndex) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  className={imageIndex === index ? "is-active" : ""}
+                  onClick={() => setIndex(imageIndex)}
+                  aria-label={`${work.title[locale]} — ${imageIndex + 1}`}
+                  aria-current={imageIndex === index}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={image.src} alt="" loading="lazy" />
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
+            <h3 className="lightbox-title">{work.title[locale]}</h3>
+            {work.line[locale] && (
+              <p className="lightbox-line">{work.line[locale]}</p>
+            )}
+          </div>
         </div>
       )}
     </div>

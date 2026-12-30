@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -47,6 +48,14 @@ export default function TopBar({
     <header className="topbar">
       <div className="wrap topbar-inner">
         <Link href={`/${locale}`} className="brand" aria-label={name} onClick={() => setMenuOpen(false)}>
+          <Image
+            src="/images/logo-mark.png"
+            alt=""
+            width={34}
+            height={34}
+            className="brand-mark"
+            priority
+          />
           {locale === "fa" ? (
             name
           ) : (
@@ -88,6 +97,7 @@ export default function TopBar({
             <Link
               href={otherLocalePath("fa")}
               hrefLang="fa"
+              scroll={true}
               aria-current={locale === "fa"}
               onClick={() => setMenuOpen(false)}
             >
@@ -97,6 +107,7 @@ export default function TopBar({
             <Link
               href={otherLocalePath("en")}
               hrefLang="en"
+              scroll={true}
               aria-current={locale === "en"}
               onClick={() => setMenuOpen(false)}
             >

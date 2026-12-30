@@ -15,20 +15,30 @@ function pad(n: number): string {
 
 export function SectionHead({
   title,
+  eyebrow,
   count,
+  countLabel,
+  as = "h2",
 }: {
   title: string;
+  /** Small label above the title; never a repeat of the title itself. */
+  eyebrow?: string;
   count?: number;
+  countLabel?: string;
+  as?: "h1" | "h2";
 }) {
   const words = title.trim().split(/\s+/);
   const last = words.length > 1 ? words.pop() : undefined;
+  const Heading = as;
   return (
     <div className="section-head">
       <div>
-        <p className="section-eyebrow" aria-hidden="true">
-          {title}
-        </p>
-        <h2 className="section-title" aria-label={title}>
+        {eyebrow && (
+          <p className="section-eyebrow" aria-hidden="true">
+            {eyebrow}
+          </p>
+        )}
+        <Heading className="section-title" aria-label={title}>
           {words.join(" ")}
           {last && (
             <>
@@ -36,10 +46,13 @@ export function SectionHead({
               <span className="tone">{last}</span>
             </>
           )}
-        </h2>
+        </Heading>
       </div>
       {count !== undefined && (
-        <span className="section-count">{pad(count)}</span>
+        <span className="section-count">
+          <span dir="ltr">{pad(count)}</span>
+          {countLabel && <> {countLabel}</>}
+        </span>
       )}
     </div>
   );
@@ -59,7 +72,7 @@ export function ServicesSection({
   return (
     <section className="section band-white" id="services" aria-label={dict.services}>
       <div className="wrap">
-        <SectionHead title={dict.services} count={services.length} />
+        <SectionHead title={dict.services} eyebrow={dict.eyebrowServices} />
         <Reveal>
           <div className="services">
             {services.map((service, index) => (
@@ -112,7 +125,7 @@ export function TestimonialsSection({
       aria-label={dict.testimonials}
     >
       <div className="wrap">
-        <SectionHead title={dict.testimonials} count={testimonials.length} />
+        <SectionHead title={dict.testimonials} eyebrow={dict.eyebrowTestimonials} />
         <Reveal>
           <div className="quotes">
             {testimonials.map((item) => (
@@ -146,7 +159,7 @@ export function FaqSection({
   return (
     <section className="section faq" aria-label={dict.faq}>
       <div className="wrap">
-        <SectionHead title={dict.faq} count={faqs.length} />
+        <SectionHead title={dict.faq} eyebrow={dict.eyebrowFaq} />
         <Reveal>
           <div className="faq-list">
             {faqs.map((item) => (

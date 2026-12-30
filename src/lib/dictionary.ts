@@ -47,6 +47,21 @@ export interface Dictionary {
   worksMetaDescription: string;
   aboutMetaTitle: string;
   aboutMetaDescription: string;
+  eyebrowSelected: string;
+  eyebrowWorks: string;
+  eyebrowAbout: string;
+  eyebrowServices: string;
+  eyebrowTestimonials: string;
+  eyebrowFaq: string;
+  worksCount: string;
+  filterCategory: string;
+  filterMaterial: string;
+  filterAudience: string;
+  clearFilters: string;
+  formNamePlaceholder: string;
+  formEmailPlaceholder: string;
+  formMessagePlaceholder: string;
+  requiredMark: string;
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
@@ -105,6 +120,21 @@ export const dictionary: Record<Locale, Dictionary> = {
     aboutMetaTitle: "درباره من | رضا احمدنیان",
     aboutMetaDescription:
       "دربارهٔ رضا احمدنیان، طراح جواهرات و مدل‌ساز سه‌بعدی با MatrixGold، Rhino و ZBrush.",
+    eyebrowSelected: "نمونه‌کارها",
+    eyebrowWorks: "پورتفولیو",
+    eyebrowAbout: "طراح جواهرات",
+    eyebrowServices: "چه کاری انجام می‌دهم",
+    eyebrowTestimonials: "بازخورد مشتری‌ها",
+    eyebrowFaq: "پاسخ پرسش‌ها",
+    worksCount: "اثر",
+    filterCategory: "نوع قطعه",
+    filterMaterial: "جنس و سنگ",
+    filterAudience: "مخاطب",
+    clearFilters: "حذف فیلترها",
+    formNamePlaceholder: "مثلاً سارا محمدی",
+    formEmailPlaceholder: "you@example.com",
+    formMessagePlaceholder: "ایده، ابعاد تقریبی و زمان‌بندی پروژه را بنویسید…",
+    requiredMark: "پر کردن این فیلد لازم است",
   },
   en: {
     home: "Home",
@@ -161,5 +191,20 @@ export const dictionary: Record<Locale, Dictionary> = {
     aboutMetaTitle: "About me | Reza Ahmadnian",
     aboutMetaDescription:
       "About Reza Ahmadnian, jewelry designer and 3D modeler working in MatrixGold, Rhino and ZBrush.",
+    eyebrowSelected: "Portfolio",
+    eyebrowWorks: "Portfolio",
+    eyebrowAbout: "Jewelry designer",
+    eyebrowServices: "What I do",
+    eyebrowTestimonials: "Client feedback",
+    eyebrowFaq: "Answers",
+    worksCount: "works",
+    filterCategory: "Piece type",
+    filterMaterial: "Material & stones",
+    filterAudience: "Audience",
+    clearFilters: "Clear filters",
+    formNamePlaceholder: "e.g. Sarah Smith",
+    formEmailPlaceholder: "you@example.com",
+    formMessagePlaceholder: "Your idea, approximate dimensions and timeline…",
+    requiredMark: "required",
   },
 };

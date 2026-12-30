@@ -6,7 +6,7 @@ import {
   placeholderWorks,
 } from "./placeholder";
 import { getSanityClient, urlForImage } from "./sanity";
-import { isKnownTag } from "./tags";
+import { isKnownTag, tagLabel } from "./tags";
 import type {
   Faq,
   LocalizedString,
@@ -36,7 +36,9 @@ const CONTENT_QUERY = /* groq */ `{
   },
   "works": *[_type == "project"] | order(order asc, _createdAt asc){
     _id, title, "slug": slug.current, line, tags, category, year,
-    image, gallery, featured, featuredOrder, order
+    "image": image{..., "lqip": asset->metadata.lqip},
+    "gallery": gallery[]{..., "lqip": asset->metadata.lqip},
+    featured, featuredOrder, order
   },
   "settings": *[_type == "siteSettings"][0]{
     email, instagramUrl, studioUrl, whatsappUrl, telegramUrl
@@ -60,6 +62,7 @@ interface SanityLocalized {
 interface SanityImage {
   asset?: unknown;
   alt?: SanityLocalized;
+  lqip?: string;
 }
 
 interface SanityContentResult {
@@ -165,6 +168,10 @@ function mapImage(
   return {
     src,
     alt: { fa: human(alt.fa, fallbackAlt.fa), en: human(alt.en, fallbackAlt.en) },
+    blurDataURL:
+      typeof image.lqip === "string" && image.lqip.startsWith("data:image")
+        ? image.lqip
+        : undefined,
   };
 }
 
@@ -212,11 +219,27 @@ function mapWorks(raw: SanityContentResult["works"]): Work[] {
     if (usedSlugs.has(slug)) slug = `${slug}-${index + 1}`;
     usedSlugs.add(slug);
 
+    const tags = (work.tags ?? []).filter(isKnownTag);
+    // Descriptive alt: title plus its categories, e.g.
+    // «انگشتر شیر — انگشتر، مردانه، طلای ساده».
+    const descriptiveAlt: LocalizedString = {
+      fa: [title.fa, tags.map((tag) => tagLabel(tag, "fa")).join("، ")]
+        .filter(Boolean)
+        .join(" — "),
+      en: [title.en, tags.map((tag) => tagLabel(tag, "en")).join(", ")]
+        .filter(Boolean)
+        .join(" — "),
+    };
     const gallery: WorkImage[] = [];
-    const main = mapImage(work.image, title);
-    if (main) gallery.push(main);
+    const main = mapImage(work.image, descriptiveAlt);
+    if (main) {
+      // A custom alt that is only the title gets the descriptive version.
+      if (main.alt.fa === title.fa) main.alt.fa = descriptiveAlt.fa;
+      if (main.alt.en === title.en) main.alt.en = descriptiveAlt.en;
+      gallery.push(main);
+    }
     for (const extra of work.gallery ?? []) {
-      const mapped = mapImage(extra, title);
+      const mapped = mapImage(extra, descriptiveAlt);
       if (mapped && !gallery.some((g) => g.src === mapped.src)) {
         gallery.push(mapped);
       }
@@ -230,7 +253,7 @@ function mapWorks(raw: SanityContentResult["works"]): Work[] {
       slug,
       title,
       line: plainLocalized(work.line),
-      tags: (work.tags ?? []).filter(isKnownTag),
+      tags,
       category: plainLocalized(work.category),
       year: work.year?.trim() || undefined,
       image: gallery[0].src,
@@ -332,11 +355,15 @@ export function featuredWorks(works: Work[], limit = 6): Work[] {
   const featured = works
     .filter((work) => work.featured)
     .sort((a, b) => a.featuredOrder - b.featuredOrder || a.order - b.order);
-  if (featured.length >= 3) return featured.slice(0, limit);
-  // Fill a sparse homepage selection with other works (up to four)
-  // so the grid never shows a single card beside empty space.
+  // Fill the homepage grid completely (featured first, then the rest)
+  // so no lone card sits beside empty space; keep an even count for
+  // the two-column grid when enough works exist.
   const rest = works.filter((work) => !featured.includes(work));
-  return [...featured, ...rest].slice(0, Math.min(limit, 4));
+  const selected = [...featured, ...rest].slice(0, limit);
+  if (selected.length > 2 && selected.length % 2 === 1 && works.length > selected.length) {
+    selected.push(works.find((work) => !selected.includes(work)) as Work);
+  }
+  return selected;
 }
 
 /**

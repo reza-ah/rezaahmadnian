@@ -57,3 +57,18 @@ export function workLabels(
   const category = work.category[locale];
   return category ? [category] : [];
 }
+
+/** Filter dimensions: combinations apply across groups (AND),
+ * multiple picks inside one group widen it (OR). */
+export const tagGroups: Array<{ key: string; values: string[] }> = [
+  {
+    key: "category",
+    values: ["ring", "necklace", "bracelet", "earrings", "pendant", "brooch", "cufflinks"],
+  },
+  { key: "material", values: ["jeweled", "plain-gold"] },
+  { key: "audience", values: ["mens", "womens", "bridal", "custom"] },
+];
+
+export function tagGroupOf(value: string): string {
+  return tagGroups.find((group) => group.values.includes(value))?.key ?? "category";
+}

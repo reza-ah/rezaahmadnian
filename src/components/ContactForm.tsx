@@ -45,17 +45,28 @@ export default function ContactForm({
     <form className="contact-form" onSubmit={onSubmit}>
       <div className="form-row">
         <label>
-          <span>{dict.formName}</span>
+          <span>
+            {dict.formName}{" "}
+            <span className="required-mark" aria-label={dict.requiredMark}>
+              *
+            </span>
+          </span>
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
             autoComplete="name"
+            placeholder={dict.formNamePlaceholder}
           />
         </label>
         <label>
-          <span>{dict.formEmail}</span>
+          <span>
+            {dict.formEmail}{" "}
+            <span className="required-mark" aria-label={dict.requiredMark}>
+              *
+            </span>
+          </span>
           <input
             type="email"
             value={from}
@@ -63,6 +74,7 @@ export default function ContactForm({
             required
             autoComplete="email"
             dir="ltr"
+            placeholder={dict.formEmailPlaceholder}
           />
         </label>
       </div>
@@ -77,11 +89,17 @@ export default function ContactForm({
         </select>
       </label>
       <label>
-        <span>{dict.formMessage}</span>
+        <span>
+            {dict.formMessage}{" "}
+            <span className="required-mark" aria-label={dict.requiredMark}>
+              *
+            </span>
+          </span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
+          placeholder={dict.formMessagePlaceholder}
           required
         />
       </label>

@@ -94,7 +94,12 @@ export default async function HomePage({
 
       <section className="section" id="works" aria-label={dict.selectedWorks}>
         <div className="wrap">
-          <SectionHead title={dict.selectedWorks} count={selected.length} />
+          <SectionHead
+            title={dict.selectedWorks}
+            eyebrow={dict.eyebrowSelected}
+            count={selected.length}
+            countLabel={dict.worksCount}
+          />
           <WorksGrid locale={locale} works={selected} dict={dict} />
           <div className="section-more">
             <Link className="btn btn-ghost" href={`/${locale}/works`}>
@@ -106,7 +111,7 @@ export default async function HomePage({
 
       <section className="section about band-sand" aria-label={dict.about}>
         <div className="wrap">
-          <SectionHead title={dict.about} />
+          <SectionHead title={dict.about} eyebrow={dict.eyebrowAbout} />
           <div className="about-strip">
             <figure className="portrait reveal">
               <Image

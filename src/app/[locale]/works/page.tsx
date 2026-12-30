@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import PageShell from "@/components/PageShell";
-import { SectionHead } from "@/components/Sections";
 import WorksExplorer from "@/components/WorksExplorer";
 import { getSiteContent } from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
@@ -32,10 +31,13 @@ export async function generateMetadata({
 
 export default async function WorksPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ locale: string }>;
+  searchParams: Promise<{ tag?: string }>;
 }) {
   const { locale } = await params;
+  const { tag } = await searchParams;
   if (!isLocale(locale)) notFound();
   const dict = dictionary[locale];
   const content = await getSiteContent();
@@ -44,8 +46,12 @@ export default async function WorksPage({
     <PageShell locale={locale} dict={dict} content={content}>
       <section className="section page-top" aria-label={dict.allWorks}>
         <div className="wrap">
-          <SectionHead title={dict.allWorks} count={content.works.length} />
-          <WorksExplorer locale={locale} works={content.works} dict={dict} />
+          <WorksExplorer
+            locale={locale}
+            works={content.works}
+            dict={dict}
+            initialTags={(tag ?? "").split(",").filter(Boolean)}
+          />
         </div>
       </section>
     </PageShell>
