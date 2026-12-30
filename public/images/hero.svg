@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#241d14"/>
+      <stop offset="45%" stop-color="#14110c"/>
+      <stop offset="100%" stop-color="#080706"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d5a8"/>
+      <stop offset="45%" stop-color="#c9a86a"/>
+      <stop offset="100%" stop-color="#8a6d3b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  
+<circle cx="1080" cy="620" r="520" fill="url(#glow)"/>
+<circle cx="1080" cy="660" r="340" fill="none" stroke="#c9a86a" stroke-opacity="0.14" stroke-dasharray="3 9"/><circle cx="1080" cy="660" r="435" fill="none" stroke="#c9a86a" stroke-opacity="0.08" stroke-dasharray="3 12"/><line x1="587" y1="660" x2="1573" y2="660" stroke="#c9a86a" stroke-opacity="0.07"/><line x1="1080" y1="167" x2="1080" y2="1153" stroke="#c9a86a" stroke-opacity="0.07"/>
+<circle cx="1080" cy="710" r="315" fill="none" stroke="url(#gold)" stroke-width="30"/>
+<circle cx="1080" cy="710" r="315" fill="none" stroke="#e8d5a8" stroke-width="2" stroke-opacity="0.55"/>
+<circle cx="1080" cy="710" r="282" fill="none" stroke="#c9a86a" stroke-width="1.5" stroke-opacity="0.5"/>
+<path d="M1080 190 L1230 390 L1175 525 L985 525 L930 390 Z"
+  fill="none" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M930 390 L1230 390 M1080 190 L1022 390 L985 525 M1080 190 L1138 390 L1175 525 M1022 390 L1138 390"
+  fill="none" stroke="#c9a86a" stroke-width="2.5" stroke-opacity="0.6"/>
+<path d="M1080 255 L1142 358 L1080 460 L1018 358 Z" fill="#c9a86a" fill-opacity="0.16" stroke="#e8d5a8" stroke-width="3"/>
+<path d="M1410 216 L1413.84 236.16 L1434 240 L1413.84 243.84 L1410 264 L1406.16 243.84 L1386 240 L1406.16 236.16 Z" fill="#e8d5a8" opacity="0.8"/><path d="M680 345 L682.4 357.6 L695 360 L682.4 362.4 L680 375 L677.6 362.4 L665 360 L677.6 357.6 Z" fill="#e8d5a8" opacity="0.55"/><path d="M1500 846 L1502.24 857.76 L1514 860 L1502.24 862.24 L1500 874 L1497.76 862.24 L1486 860 L1497.76 857.76 Z" fill="#e8d5a8" opacity="0.5"/><path d="M300 287 L302.08 297.92 L313 300 L302.08 302.08 L300 313 L297.92 302.08 L287 300 L297.92 297.92 Z" fill="#e8d5a8" opacity="0.4"/>
+
+  <rect x="28" y="28" width="1544" height="1144" fill="none" stroke="#c9a86a" stroke-opacity="0.16"/>
+  <rect width="1600" height="1200" filter="url(#grain)"/>
+</svg>

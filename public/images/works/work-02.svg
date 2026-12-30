@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#241d14"/>
+      <stop offset="45%" stop-color="#14110c"/>
+      <stop offset="100%" stop-color="#080706"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d5a8"/>
+      <stop offset="45%" stop-color="#c9a86a"/>
+      <stop offset="100%" stop-color="#8a6d3b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  
+<circle cx="600" cy="720" r="430" fill="url(#glow)"/>
+<circle cx="600" cy="760" r="310" fill="none" stroke="#c9a86a" stroke-opacity="0.14" stroke-dasharray="3 9"/><circle cx="600" cy="760" r="397" fill="none" stroke="#c9a86a" stroke-opacity="0.08" stroke-dasharray="3 12"/><line x1="150" y1="760" x2="1050" y2="760" stroke="#c9a86a" stroke-opacity="0.07"/><line x1="600" y1="310" x2="600" y2="1210" stroke="#c9a86a" stroke-opacity="0.07"/>
+<path d="M170 160 Q600 680 1030 160" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M170 160 Q600 710 1030 160" fill="none" stroke="#c9a86a" stroke-width="1.5" stroke-opacity="0.4"/>
+<circle cx="600" cy="650" r="34" fill="none" stroke="url(#gold)" stroke-width="9"/>
+<path d="M600 684 C790 870 815 1020 720 1150 C655 1240 545 1240 480 1150 C385 1020 410 870 600 684 Z"
+  fill="none" stroke="url(#gold)" stroke-width="8"/>
+<path d="M600 750 C730 900 748 1020 682 1118 C636 1182 564 1182 518 1118 C452 1020 470 900 600 750 Z"
+  fill="#7a1622" fill-opacity="0.72" stroke="#c24a58" stroke-width="2.5"/>
+<path d="M600 750 L600 1190 M472 950 L728 950 M518 1118 L682 1118"
+  stroke="#e8a0a8" stroke-opacity="0.35" stroke-width="2"/>
+<ellipse cx="548" cy="930" rx="26" ry="72" fill="#ffffff" opacity="0.14" transform="rotate(-14 548 930)"/>
+<path d="M920 482 L922.88 497.12 L938 500 L922.88 502.88 L920 518 L917.12 502.88 L902 500 L917.12 497.12 Z" fill="#e8d5a8" opacity="0.8"/><path d="M260 888 L261.92 898.08 L272 900 L261.92 901.92 L260 912 L258.08 901.92 L248 900 L258.08 898.08 Z" fill="#e8d5a8" opacity="0.5"/>
+
+  <rect x="28" y="28" width="1144" height="1444" fill="none" stroke="#c9a86a" stroke-opacity="0.16"/>
+  <rect width="1200" height="1500" filter="url(#grain)"/>
+</svg>

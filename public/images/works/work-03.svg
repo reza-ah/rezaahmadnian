@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="85%">
+      <stop offset="0%" stop-color="#241d14"/>
+      <stop offset="45%" stop-color="#14110c"/>
+      <stop offset="100%" stop-color="#080706"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d5a8"/>
+      <stop offset="45%" stop-color="#c9a86a"/>
+      <stop offset="100%" stop-color="#8a6d3b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c9a86a" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#c9a86a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  
+<circle cx="600" cy="720" r="440" fill="url(#glow)"/>
+<circle cx="600" cy="720" r="330" fill="none" stroke="#c9a86a" stroke-opacity="0.14" stroke-dasharray="3 9"/><circle cx="600" cy="720" r="422" fill="none" stroke="#c9a86a" stroke-opacity="0.08" stroke-dasharray="3 12"/><line x1="122" y1="720" x2="1078" y2="720" stroke="#c9a86a" stroke-opacity="0.07"/><line x1="600" y1="242" x2="600" y2="1198" stroke="#c9a86a" stroke-opacity="0.07"/>
+<g fill="none" stroke="url(#gold)" stroke-linecap="round">
+  <path d="M640 250 C340 290 270 540 300 750 C315 870 385 935 360 1020 C480 1050 560 1020 610 1140 L630 1280" stroke-width="7"/>
+  <path d="M710 270 C430 305 355 540 382 745 C395 855 455 920 435 995" stroke-width="2.5" stroke-opacity="0.65"/>
+  <path d="M785 300 C515 325 440 545 462 740" stroke-width="2" stroke-opacity="0.4"/>
+  <path d="M300 750 C240 790 245 840 300 850" stroke-width="5"/>
+  <path d="M355 625 Q415 595 480 620" stroke-width="5"/>
+  <path d="M365 925 Q420 948 475 928" stroke-width="5"/>
+</g>
+<circle cx="418" cy="642" r="11" fill="#e8d5a8"/>
+<circle cx="540" cy="815" r="52" fill="none" stroke="url(#gold)" stroke-width="5"/>
+<path d="M540 763 L562 800 L540 842 L518 800 Z" fill="#c9a86a" fill-opacity="0.2" stroke="#e8d5a8" stroke-width="2.5"/>
+<path d="M950 372 L952.88 387.12 L968 390 L952.88 392.88 L950 408 L947.12 392.88 L932 390 L947.12 387.12 Z" fill="#e8d5a8" opacity="0.8"/><path d="M900 968 L901.92 978.08 L912 980 L901.92 981.92 L900 992 L898.08 981.92 L888 980 L898.08 978.08 Z" fill="#e8d5a8" opacity="0.5"/><path d="M210 348 L211.92 358.08 L222 360 L211.92 361.92 L210 372 L208.08 361.92 L198 360 L208.08 358.08 Z" fill="#e8d5a8" opacity="0.45"/>
+
+  <rect x="28" y="28" width="1144" height="1444" fill="none" stroke="#c9a86a" stroke-opacity="0.16"/>
+  <rect width="1200" height="1500" filter="url(#grain)"/>
+</svg>
