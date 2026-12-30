@@ -41,7 +41,7 @@ const CONTENT_QUERY = /* groq */ `{
     featured, featuredOrder, order
   },
   "settings": *[_type == "siteSettings"][0]{
-    email, instagramUrl, studioUrl, whatsappUrl, telegramUrl, pinterestUrl, linkedinUrl, xUrl
+    email, instagramUrl, whatsappUrl, telegramUrl, pinterestUrl, linkedinUrl, xUrl
   },
   "services": *[_type == "service"] | order(order asc, _createdAt asc){
     _id, title, description
@@ -94,7 +94,6 @@ interface SanityContentResult {
   settings?: {
     email?: string;
     instagramUrl?: string;
-    studioUrl?: string;
     whatsappUrl?: string;
     telegramUrl?: string;
     pinterestUrl?: string;
@@ -274,7 +273,6 @@ function mapSettings(raw: SanityContentResult["settings"]): SiteSettings {
   return {
     email: raw.email?.trim() || placeholderSettings.email,
     instagramUrl: raw.instagramUrl?.trim() || placeholderSettings.instagramUrl,
-    studioUrl: raw.studioUrl?.trim() || placeholderSettings.studioUrl,
     whatsappUrl: raw.whatsappUrl?.trim() ?? "",
     telegramUrl: raw.telegramUrl?.trim() ?? "",
     pinterestUrl: raw.pinterestUrl?.trim() ?? "",

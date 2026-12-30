@@ -40,9 +40,6 @@ export default function Footer({
                 {dict.telegram}
               </a>
             )}
-            <a href={settings.studioUrl} target="_blank" rel="noreferrer">
-              {dict.studio}
-            </a>
           </nav>
         </div>
 

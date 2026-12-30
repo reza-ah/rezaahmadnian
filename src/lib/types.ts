@@ -66,7 +66,6 @@ export interface Profile {
 export interface SiteSettings {
   email: string;
   instagramUrl: string;
-  studioUrl: string;
   whatsappUrl: string;
   telegramUrl: string;
   pinterestUrl: string;

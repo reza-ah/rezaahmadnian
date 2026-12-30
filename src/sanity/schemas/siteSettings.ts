@@ -47,13 +47,6 @@ export const siteSettings = defineType({
       type: "url",
       description: "مثلاً https://x.com/username — اگر خالی باشد نشان داده نمی‌شود.",
     }),
-    defineField({
-      name: "studioUrl",
-      title: "لینک استودیو آرل دیزاین",
-      type: "url",
-      description: "باید https://aureldesign.ir باشد.",
-      initialValue: "https://aureldesign.ir",
-    }),
   ],
   preview: {
     select: { title: "email" },

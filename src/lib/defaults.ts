@@ -105,8 +105,8 @@ export const defaultFaqs: Faq[] = [
       en: "Do you also manufacture the piece?",
     },
     answer: {
-      fa: "این سایت فقط خدمات طراحی و مدل‌سازی سه‌بعدی است. برای ساخت سفارشی قطعه می‌توانید به استودیو آرل دیزاین مراجعه کنید.",
-      en: "This site is design and 3D modeling only. For custom manufacturing, see Aurel Design Studio.",
+      fa: "این سایت فقط خدمات طراحی و مدل‌سازی سه‌بعدی است و ساخت قطعه در آن ارائه نمی‌شود.",
+      en: "This site offers design and 3D modeling services only; manufacturing is not offered here.",
     },
   },
 ];

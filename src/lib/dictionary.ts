@@ -44,7 +44,6 @@ export interface Dictionary {
   linkedin: string;
   xLabel: string;
   socialLinks: string;
-  studio: string;
   rights: string;
   designOnly: string;
   metaTitle: string;
@@ -120,7 +119,6 @@ export const dictionary: Record<Locale, Dictionary> = {
     linkedin: "لینکدین",
     xLabel: "ایکس (توییتر)",
     socialLinks: "شبکه‌های اجتماعی و راه‌های تماس",
-    studio: "استودیو آرل دیزاین",
     rights: "تمامی حقوق آثار محفوظ است.",
     designOnly: "طراحی و مدل‌سازی سه‌بعدی جواهرات",
     metaTitle: "رضا احمدنیان | طراح جواهرات",
@@ -197,7 +195,6 @@ export const dictionary: Record<Locale, Dictionary> = {
     linkedin: "LinkedIn",
     xLabel: "X (Twitter)",
     socialLinks: "Social media and contact links",
-    studio: "Aurel Design Studio",
     rights: "All works reserved.",
     designOnly: "Jewelry design & 3D modeling",
     metaTitle: "Reza Ahmadnian | Jewelry Designer",

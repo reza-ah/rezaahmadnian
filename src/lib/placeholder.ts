@@ -143,7 +143,6 @@ export const placeholderSettings: SiteSettings = {
   // Real values live in Sanity Studio (Site settings).
   email: "reza.ahmadnian@gmail.com",
   instagramUrl: "https://www.instagram.com/reza.ahmadnian",
-  studioUrl: "https://aureldesign.ir",
   whatsappUrl: "",
   telegramUrl: "",
   pinterestUrl: "",
