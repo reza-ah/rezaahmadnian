@@ -20,9 +20,24 @@ export function SectionHead({
   title: string;
   count?: number;
 }) {
+  const words = title.trim().split(/\s+/);
+  const last = words.length > 1 ? words.pop() : undefined;
   return (
     <div className="section-head">
-      <h2 className="section-title">{title}</h2>
+      <div>
+        <p className="section-eyebrow" aria-hidden="true">
+          {title}
+        </p>
+        <h2 className="section-title">
+          {words.join(" ")}
+          {last && (
+            <>
+              {" "}
+              <span className="tone">{last}</span>
+            </>
+          )}
+        </h2>
+      </div>
       {count !== undefined && (
         <span className="section-count">{pad(count)}</span>
       )}
