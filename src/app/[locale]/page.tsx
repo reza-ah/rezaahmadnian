@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import BidiText from "@/components/BidiText";
 import Hero from "@/components/Hero";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
@@ -104,6 +105,7 @@ export default async function HomePage({
             eyebrow={dict.eyebrowSelected}
             count={selected.length}
             countLabel={dict.worksCount}
+            locale={locale}
           />
           <WorksGrid locale={locale} works={selected} dict={dict} />
           <div className="section-more">
@@ -131,7 +133,7 @@ export default async function HomePage({
               />
             </figure>
             <Reveal>
-              <p className="about-text reveal">{profile.about[locale]}</p>
+              <p className="about-text reveal"><BidiText text={profile.about[locale]} /></p>
               <div className="about-more reveal">
                 <Link className="btn btn-ghost" href={`/${locale}/about`}>
                   {dict.moreAbout} <span className="arrow-up" aria-hidden="true">↗</span>

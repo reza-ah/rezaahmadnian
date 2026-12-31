@@ -82,8 +82,9 @@ export default function ContactForm({
       </div>
       <div className="form-row">
         <label>
-          <span>
-            {dict.formPhone} <span className="optional-mark">({dict.optional})</span>
+          <span className="field-label">
+            {dict.formPhone}{" "}
+            <span className="optional-mark">({dict.optional})</span>
           </span>
           <input
             type="tel"
@@ -91,6 +92,8 @@ export default function ContactForm({
             onChange={(e) => setPhone(e.target.value)}
             autoComplete="tel"
             dir="ltr"
+            inputMode="tel"
+            className="phone-input"
             placeholder={dict.formPhonePlaceholder}
           />
         </label>

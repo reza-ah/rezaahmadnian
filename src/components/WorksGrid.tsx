@@ -8,6 +8,8 @@ import type { Dictionary } from "@/lib/dictionary";
 import { workLabels } from "@/lib/tags";
 import type { Locale, Work } from "@/lib/types";
 
+import BidiText, { localeNumber } from "./BidiText";
+
 function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
@@ -59,8 +61,21 @@ export default function WorksGrid({
       {works.map((work, index) => {
         const labels = workLabels(work, locale);
         const main = work.gallery[0];
-        const landscape =
-          main?.width && main?.height ? main.width > main.height * 1.12 : false;
+        // Frame follows the piece's real proportions (Sanity dimensions),
+        // bucketed tight so wide pieces (necklace) get a wide frame and
+        // nothing is ever cropped — image is always object-fit: contain.
+        const ratio =
+          main?.width && main?.height ? main.width / main.height : 0.8;
+        const aspect =
+          ratio >= 1.45
+            ? "16 / 10"
+            : ratio >= 1.12
+              ? "4 / 3"
+              : ratio >= 0.9
+                ? "1 / 1"
+                : ratio >= 0.72
+                  ? "4 / 5"
+                  : "2 / 3";
         return (
           <article key={work.id} className="work reveal">
             <Link
@@ -76,7 +91,15 @@ export default function WorksGrid({
               }}
               aria-label={`${dict.viewWork}: ${work.title[locale]}`}
             >
-              <span className={`work-media${landscape ? " is-landscape" : ""}`}>
+              <span
+                className="work-media"
+                style={{
+                  aspectRatio: aspect,
+                  ...(main?.blurDataURL
+                    ? { backgroundImage: `url(${main.blurDataURL})` }
+                    : {}),
+                }}
+              >
                 <Image
                   src={work.image}
                   alt={work.imageAlt[locale]}
@@ -88,11 +111,19 @@ export default function WorksGrid({
               </span>
               <span className="work-caption">
                 <span className="work-num" aria-hidden="true">
-                  {pad(index + 1)}
+                  {locale === "fa"
+                    ? localeNumber(index + 1, locale)
+                    : pad(index + 1)}
                 </span>
-                <span className="work-title">{work.title[locale]}</span>
+                <span className="work-title">
+                  <BidiText text={work.title[locale]} />
+                </span>
                 <span className="work-cat">
-                  {[...labels, work.year].filter(Boolean).join(" · ")}
+                  {[...labels, work.year].filter(Boolean).map((label) => (
+                    <span key={label} className="work-cat-label">
+                      {label}
+                    </span>
+                  ))}
                 </span>
               </span>
             </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { Dictionary } from "@/lib/dictionary";
@@ -8,6 +8,7 @@ import { tagGroupOf, tagGroups, tagLabel, workTags } from "@/lib/tags";
 import type { Locale, Work } from "@/lib/types";
 
 import { SectionHead } from "./Sections";
+import { localeNumber } from "./BidiText";
 import WorksGrid from "./WorksGrid";
 
 /**
@@ -29,7 +30,6 @@ export default function WorksExplorer({
    * so the heading and grid are in the initial HTML. */
   initialTags?: string[];
 }) {
-  const router = useRouter();
   const pathname = usePathname();
   const [active, setActiveState] = useState<Set<string>>(() => {
     const known = new Set(workTags.map((tag) => tag.value));
@@ -63,11 +63,16 @@ export default function WorksExplorer({
   const setActive = useCallback(
     (next: Set<string>) => {
       setActiveState(next);
+      // Write the URL directly so EVERY group (category/material/
+      // audience) is reflected immediately and shareably, without a
+      // server round-trip that could drop a fast second pick.
       const query =
         next.size === 0 ? "" : `?tag=${[...next].join(",")}`;
-      router.replace(`${pathname}${query}`, { scroll: false });
+      try {
+        window.history.replaceState(null, "", `${pathname}${query}`);
+      } catch {}
     },
-    [pathname, router],
+    [pathname],
   );
 
   const toggle = (value: string) => {
@@ -105,6 +110,7 @@ export default function WorksExplorer({
         eyebrow={dict.eyebrowWorks}
         count={filtered.length}
         countLabel={dict.worksCount}
+        locale={locale}
         as="h1"
       />
 
@@ -130,14 +136,14 @@ export default function WorksExplorer({
                       onClick={() => toggle(value)}
                     >
                       {tagLabel(value, locale)}
-                      <span className="chip-count">{counts.get(value)}</span>
+                      <span className="chip-count">{localeNumber(counts.get(value) ?? 0, locale)}</span>
                     </button>
                   ))}
                 </div>
               </div>
             );
           })}
-          {active.size > 0 && (
+          {active.size > 0 && filtered.length > 0 && (
             <button
               type="button"
               className="chip chip-clear"

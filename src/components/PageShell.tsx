@@ -20,7 +20,7 @@ export default function PageShell({
 }) {
   return (
     <>
-      <TopBar locale={locale} name={content.profile.name[locale]} dict={dict} />
+      <TopBar locale={locale} name={content.profile.name[locale]} dict={dict} settings={content.settings} />
       <main>{children}</main>
       <Footer
         locale={locale}

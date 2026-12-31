@@ -72,13 +72,18 @@ export interface Dictionary {
   formPhonePlaceholder: string;
   formTypePlaceholder: string;
   optional: string;
+  zoom: string;
+  views: string;
+  categoryLabel: string;
+  yearLabel: string;
+  contactIntro: string;
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
   fa: {
     home: "خانه",
     works: "نمونه‌کارها",
-    allWorks: "همهٔ نمونه‌کارها",
+    allWorks: "همه نمونه‌کارها",
     about: "درباره",
     aboutMe: "درباره من",
     contact: "تماس",
@@ -131,7 +136,7 @@ export const dictionary: Record<Locale, Dictionary> = {
       "پورتفولیوی رضا احمدنیان، طراح جواهرات؛ طراحی و مدل‌سازی سه‌بعدی با MatrixGold، Rhino و ZBrush برای برندها و پروژه‌های شخصی.",
     worksMetaTitle: "نمونه‌کارها | رضا احمدنیان",
     worksMetaDescription:
-      "همهٔ نمونه‌کارهای طراحی و مدل‌سازی سه‌بعدی جواهرات رضا احمدنیان؛ انگشتر، گردنبند، دستبند و جواهر.",
+      "همه نمونه‌کارهای طراحی و مدل‌سازی سه‌بعدی جواهرات رضا احمدنیان؛ انگشتر، گردنبند، دستبند و جواهر.",
     aboutMetaTitle: "درباره من | رضا احمدنیان",
     aboutMetaDescription:
       "دربارهٔ رضا احمدنیان، طراح جواهرات و مدل‌ساز سه‌بعدی با MatrixGold، Rhino و ZBrush.",
@@ -152,9 +157,14 @@ export const dictionary: Record<Locale, Dictionary> = {
     requiredMark: "پر کردن این فیلد لازم است",
     results: "نتایج نمونه‌کارها",
     formPhone: "شماره تماس",
-    formPhonePlaceholder: "۰۹۱۲…",
+    formPhonePlaceholder: "+98 912 000 0000",
     formTypePlaceholder: "نوع پروژه را انتخاب کنید",
     optional: "اختیاری",
+    zoom: "بزرگ‌نمایی",
+    views: "نما",
+    categoryLabel: "دسته‌بندی",
+    yearLabel: "سال",
+    contactIntro: "برای پروژهٔ طراحی یا مدل‌سازی سه‌بعدی، ایمیل یا واتساپ سریع‌ترین راه است.",
   },
   en: {
     home: "Home",
@@ -236,5 +246,10 @@ export const dictionary: Record<Locale, Dictionary> = {
     formPhonePlaceholder: "+98 …",
     formTypePlaceholder: "Choose a project type",
     optional: "optional",
+    zoom: "Zoom",
+    views: "views",
+    categoryLabel: "Category",
+    yearLabel: "Year",
+    contactIntro: "For a design or 3D modeling project, email or WhatsApp is the fastest way to reach me.",
   },
 };

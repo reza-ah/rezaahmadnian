@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
+import BidiText from "@/components/BidiText";
 import PageShell from "@/components/PageShell";
 import Reveal from "@/components/Reveal";
 import { ServicesSection } from "@/components/Sections";
@@ -53,6 +54,10 @@ export default async function AboutPage({
           <p className="section-eyebrow" aria-hidden="true">
             {dict.aboutMe}
           </p>
+          <div className="about-mobile-head" aria-hidden="true">
+            <p className="hero-role">{profile.role[locale]}</p>
+            <p className="page-name">{profile.name[locale]}</p>
+          </div>
           <div className="about-layout">
             <figure className="portrait">
               <Image
@@ -72,14 +77,16 @@ export default async function AboutPage({
               <h1 className="page-name">{profile.name[locale]}</h1>
               {paragraphs.map((paragraph, index) => (
                 <p key={index} className="about-paragraph reveal">
-                  {paragraph}
+                  <BidiText text={paragraph} />
                 </p>
               ))}
               <div className="about-tools reveal">
                 <span className="about-tools-label">{dict.tools}</span>
                 <span className="hero-tools" dir="ltr">
                   {profile.tools.map((tool) => (
-                    <span key={tool}>{tool}</span>
+                    <span key={tool}>
+                      <bdi dir="ltr">{tool}</bdi>
+                    </span>
                   ))}
                 </span>
               </div>

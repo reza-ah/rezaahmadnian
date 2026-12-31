@@ -6,16 +6,20 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import type { Dictionary } from "@/lib/dictionary";
-import { localeCookie, type Locale } from "@/lib/types";
+import { localeCookie, type Locale, type SiteSettings } from "@/lib/types";
+
+import SocialIcons from "./SocialIcons";
 
 export default function TopBar({
   locale,
   name,
   dict,
+  settings,
 }: {
   locale: Locale;
   name: string;
   dict: Dictionary;
+  settings?: SiteSettings;
 }) {
   const pathname = usePathname() ?? `/${locale}`;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -114,6 +118,18 @@ export default function TopBar({
               EN
             </Link>
           </span>
+          {settings && (
+            <span className="menu-extra">
+              <a
+                className="menu-email"
+                href={`mailto:${settings.email}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {settings.email}
+              </a>
+              <SocialIcons locale={locale} settings={settings} dict={dict} />
+            </span>
+          )}
         </nav>
       </div>
     </header>

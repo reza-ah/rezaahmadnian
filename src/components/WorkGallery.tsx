@@ -6,6 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Work } from "@/lib/types";
 
+import BidiText from "./BidiText";
+
 function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
@@ -29,6 +31,18 @@ export default function WorkGallery({
   const [zoomed, setZoomed] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const active = work.gallery[index] ?? work.gallery[0];
+  const ratio =
+    active?.width && active?.height ? active.width / active.height : 1;
+  const mainAspect =
+    ratio >= 1.45
+      ? "16 / 10"
+      : ratio >= 1.12
+        ? "4 / 3"
+        : ratio >= 0.9
+          ? "1 / 1"
+          : ratio >= 0.72
+            ? "4 / 5"
+            : "2 / 3";
 
   // Prev/next work navigation always lands at the top of the piece.
   useEffect(() => {
@@ -63,7 +77,15 @@ export default function WorkGallery({
 
   return (
     <div className="detail-gallery">
-      <figure className="detail-main">
+      <figure
+        className="detail-main"
+        style={{
+          aspectRatio: mainAspect,
+          ...(active?.blurDataURL
+            ? { backgroundImage: `url(${active.blurDataURL})` }
+            : {}),
+        }}
+      >
         <button
           type="button"
           className="detail-main-button"
@@ -81,6 +103,12 @@ export default function WorkGallery({
             blurDataURL={active.blurDataURL}
           />
         </button>
+        <span className="zoom-hint" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" />
+          </svg>
+        </span>
         {work.gallery.length > 1 && (
           <>
             <button
@@ -164,6 +192,16 @@ export default function WorkGallery({
             )}
 
             <figure className="lightbox-figure">
+              <span dir="ltr" className="lightbox-counter lightbox-counter--inside">
+                {pad(index + 1)} / {pad(work.gallery.length)}
+              </span>
+              <span className="zoom-hint zoom-hint--lightbox" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m15.5 15.5 5 5M10.5 7.5v6M7.5 10.5h6" />
+                </svg>
+                {dict.zoom}
+              </span>
               {/* Plain img: full frame at natural aspect in the lightbox. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -221,9 +259,9 @@ export default function WorkGallery({
           )}
 
           <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
-            <h3 className="lightbox-title">{work.title[locale]}</h3>
+            <h3 className="lightbox-title"><BidiText text={work.title[locale]} /></h3>
             {work.line[locale] && (
-              <p className="lightbox-line">{work.line[locale]}</p>
+              <p className="lightbox-line"><BidiText text={work.line[locale]} /></p>
             )}
           </div>
         </div>

@@ -60,6 +60,9 @@ export interface Profile {
   /** Hero image URL; empty when the user has not uploaded one yet. */
   heroImage: string;
   heroImageAlt: LocalizedString;
+  heroImageWidth?: number;
+  heroImageHeight?: number;
+  heroImageBlur?: string;
   /** Portrait photo for the About page; empty when not uploaded. */
   portrait: string;
   portraitAlt: LocalizedString;

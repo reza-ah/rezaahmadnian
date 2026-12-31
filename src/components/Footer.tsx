@@ -39,6 +39,7 @@ export default function Footer({
           <ContactForm locale={locale} dict={dict} email={settings.email} />
 
           <nav className="footer-links" aria-label={dict.contact}>
+            <p className="contact-intro">{dict.contactIntro}</p>
             <a href={`mailto:${settings.email}`}>{settings.email}</a>
             {settings.whatsappUrl && (
               <a
@@ -47,7 +48,8 @@ export default function Footer({
                 rel="noreferrer"
                 className="whatsapp-text"
               >
-                {dict.whatsapp}: <span dir="ltr">{whatsappDisplay}</span>
+                <span>{dict.whatsapp}:</span>{" "}
+                <bdi dir="ltr">{whatsappDisplay}</bdi>
               </a>
             )}
             <SocialIcons locale={locale} settings={settings} dict={dict} />
@@ -60,9 +62,16 @@ export default function Footer({
         </div>
 
         <div className="footer-base">
-          <span aria-label={`© ${year} ${profile.name[locale]} — ${dict.rights}`}>
-            <span dir="ltr">© {year}</span> {profile.name[locale]} —{" "}
-            {dict.rights}
+          <span
+            className="copyright"
+            aria-label={`© ${year} ${profile.name[locale]} — ${dict.rights}`}
+          >
+            <span className="copyright-chunk" dir="ltr">
+              © {year}
+            </span>{" "}
+            <span className="copyright-chunk">{profile.name[locale]}</span>
+            <span aria-hidden="true"> — </span>
+            <span className="copyright-chunk">{dict.rights}</span>
           </span>
           <SocialIcons locale={locale} settings={settings} dict={dict} small />
           <span>{dict.designOnly}</span>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import BackToWorks from "@/components/BackToWorks";
+import BidiText, { localeNumber } from "@/components/BidiText";
 import PageShell from "@/components/PageShell";
 import WorkGallery from "@/components/WorkGallery";
 import { getSiteContent } from "@/lib/content";
@@ -65,6 +67,13 @@ export default async function WorkDetailPage({
         <div className="wrap">
           <BackToWorks locale={locale} label={dict.backToWorks} />
 
+          <div className="detail-mobile-head" aria-hidden="true">
+            <p className="detail-meta">
+              {[...labels, work.year].filter(Boolean).join(" · ")}
+            </p>
+            <p className="detail-title">{work.title[locale]}</p>
+          </div>
+
           <div className="detail-layout">
             <WorkGallery key={work.slug} locale={locale} dict={dict} work={work} />
 
@@ -72,10 +81,45 @@ export default async function WorkDetailPage({
               <p className="detail-meta">
                 {[...labels, work.year].filter(Boolean).join(" · ")}
               </p>
-              <h1 className="detail-title">{work.title[locale]}</h1>
+              <h1 className="detail-title"><BidiText text={work.title[locale]} /></h1>
               {work.line[locale] && (
-                <p className="detail-line">{work.line[locale]}</p>
+                <p className="detail-line"><BidiText text={work.line[locale]} /></p>
               )}
+              <dl className="detail-specs">
+                {labels.length > 0 && (
+                  <div>
+                    <dt>{dict.categoryLabel}</dt>
+                    <dd>{labels.join(" · ")}</dd>
+                  </div>
+                )}
+                {work.year && (
+                  <div>
+                    <dt>{dict.yearLabel}</dt>
+                    <dd>{work.year}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{dict.tools}</dt>
+                  <dd dir="ltr">
+                    {content.profile.tools.map((tool) => (
+                      <bdi key={tool} dir="ltr">
+                        {tool}
+                      </bdi>
+                    )).reduce<ReactNode[]>(
+                      (acc, el, i) =>
+                        i === 0 ? [el] : [...acc, " ◆ ", el],
+                      [],
+                    )}
+                  </dd>
+                </div>
+                {work.gallery.length > 1 && (
+                  <div>
+                    <dt>{dict.views}</dt>
+                    <dd>{localeNumber(work.gallery.length, locale)}</dd>
+                  </div>
+                )}
+              </dl>
+              <p className="detail-note">{dict.designOnly}</p>
               <div className="hero-ctas">
                 <Link className="btn btn-gold" href={`/${locale}#contact`}>
                   {dict.startProject}

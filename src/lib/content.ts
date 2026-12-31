@@ -32,7 +32,8 @@ import type {
 const CONTENT_QUERY = /* groq */ `{
   "profile": *[_type == "profile"][0]{
     name, role, heroLine, about, aboutLong, tools, processSteps,
-    heroImage, portrait
+    "heroImage": heroImage{..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions},
+    portrait
   },
   "works": *[_type == "project"] | order(order asc, _createdAt asc){
     _id, title, "slug": slug.current, line, tags, category, year,
@@ -160,7 +161,7 @@ function mapImage(
   fallbackAlt: LocalizedString,
 ): WorkImage | null {
   if (!image?.asset) return null;
-  const src = urlForImage(image as never, { width: 1800 });
+  const src = urlForImage(image as never, { width: 1800, ignoreCrop: true });
   if (!src) return null;
   const alt = plainLocalized(image.alt);
   // Filename-like alt text (e.g. "Eagle-Ring") is not human alt text.
@@ -183,7 +184,7 @@ function mapImage(
 function mapProfile(raw: SanityContentResult["profile"]): Profile {
   if (!raw) return placeholderProfile;
   const heroImage = raw.heroImage?.asset
-    ? urlForImage(raw.heroImage as never, { width: 2200 })
+    ? urlForImage(raw.heroImage as never, { width: 2200, ignoreCrop: true })
     : null;
   const portrait = raw.portrait?.asset
     ? urlForImage(raw.portrait as never, { width: 1200, height: 1500 })
@@ -201,6 +202,13 @@ function mapProfile(raw: SanityContentResult["profile"]): Profile {
       raw.tools && raw.tools.length > 0 ? raw.tools : placeholderProfile.tools,
     processSteps: processSteps.length > 0 ? processSteps : defaultProcess,
     heroImage: heroImage ?? "",
+    heroImageWidth: raw.heroImage?.dimensions?.width,
+    heroImageHeight: raw.heroImage?.dimensions?.height,
+    heroImageBlur:
+      typeof raw.heroImage?.lqip === "string" &&
+      raw.heroImage.lqip.startsWith("data:image")
+        ? raw.heroImage.lqip
+        : undefined,
     heroImageAlt: mergeLocalized(
       placeholderProfile.heroImageAlt,
       raw.heroImage?.alt,
@@ -380,13 +388,29 @@ export function featuredWorks(works: Work[], limit = 6): Work[] {
 export function heroImageFor(content: SiteContent): {
   src: string;
   alt: LocalizedString;
+  width?: number;
+  height?: number;
+  blurDataURL?: string;
 } {
   if (content.profile.heroImage) {
-    return { src: content.profile.heroImage, alt: content.profile.heroImageAlt };
+    return {
+      src: content.profile.heroImage,
+      alt: content.profile.heroImageAlt,
+      width: content.profile.heroImageWidth,
+      height: content.profile.heroImageHeight,
+      blurDataURL: content.profile.heroImageBlur,
+    };
   }
   const first = featuredWorks(content.works, 1)[0];
   if (first && content.fromSanity) {
-    return { src: first.image, alt: first.imageAlt };
+    const main = first.gallery[0];
+    return {
+      src: first.image,
+      alt: first.imageAlt,
+      width: main?.width,
+      height: main?.height,
+      blurDataURL: main?.blurDataURL,
+    };
   }
   return { src: placeholderHeroImage, alt: content.profile.heroImageAlt };
 }

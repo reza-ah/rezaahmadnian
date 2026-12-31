@@ -35,7 +35,7 @@ export function getSanityClient(): SanityClient | null {
  */
 export function urlForImage(
   source: SanityImageSource,
-  size?: { width: number; height?: number },
+  size?: { width: number; height?: number; ignoreCrop?: boolean },
 ): string | null {
   const sanityClient = getSanityClient();
   if (!sanityClient || !source) return null;
@@ -44,6 +44,8 @@ export function urlForImage(
       .image(source)
       .width(size?.width ?? 1600)
       .auto("format");
+    // Works/hero: never let a Studio crop cut the piece itself.
+    if (size?.ignoreCrop) builder = builder.ignoreImageParams();
     if (size?.height) {
       builder = builder.height(size.height).fit("crop");
     }

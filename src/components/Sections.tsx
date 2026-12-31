@@ -7,22 +7,11 @@ import type {
   Testimonial,
 } from "@/lib/types";
 
+import BidiText, { localeNumber } from "./BidiText";
 import Reveal from "./Reveal";
 
-/** Wrap Latin runs (MatrixGold, STL / 3DM) so bidi order stays sane in FA. */
 function bidi(text: string) {
-  const parts = text.split(
-    /([A-Za-z][A-Za-z0-9]*(?:\s*[/+&]\s*[A-Za-z0-9]+)*)/g,
-  );
-  return parts.map((part, i) =>
-    /^[A-Za-z]/.test(part) ? (
-      <bdi key={i} dir="ltr">
-        {part}
-      </bdi>
-    ) : (
-      part
-    ),
-  );
+  return <BidiText text={text} />;
 }
 
 function pad(n: number): string {
@@ -35,8 +24,10 @@ export function SectionHead({
   count,
   countLabel,
   as = "h2",
+  locale = "en",
 }: {
   title: string;
+  locale?: Locale;
   /** Small label above the title; never a repeat of the title itself. */
   eyebrow?: string;
   count?: number;
@@ -66,7 +57,7 @@ export function SectionHead({
       </div>
       {count !== undefined && (
         <span className="section-count">
-          <span dir="ltr">{pad(count)}</span>
+          {localeNumber(count, locale)}
           {countLabel && <> {countLabel}</>}
         </span>
       )}
@@ -94,7 +85,7 @@ export function ServicesSection({
             {services.map((service, index) => (
               <article key={service.id} className="service reveal">
                 <span className="service-num">{pad(index + 1)}</span>
-                <h3 className="service-title">{service.title[locale]}</h3>
+                <h3 className="service-title">{bidi(service.title[locale])}</h3>
                 {service.description[locale] && (
                   <p className="service-text">
                     {bidi(service.description[locale])}
@@ -146,7 +137,7 @@ export function TestimonialsSection({
           <div className="quotes">
             {testimonials.map((item) => (
               <figure key={item.id} className="quote reveal">
-                <blockquote>{item.quote[locale] || item.quote.fa}</blockquote>
+                <blockquote>{bidi(item.quote[locale] || item.quote.fa)}</blockquote>
                 <figcaption>
                   <span className="quote-author">{item.author}</span>
                   {item.role[locale] && (
@@ -180,7 +171,7 @@ export function FaqSection({
           <div className="faq-list">
             {faqs.map((item) => (
               <details key={item.id} className="faq-item reveal">
-                <summary>{item.question[locale]}</summary>
+                <summary>{bidi(item.question[locale])}</summary>
                 {item.answer[locale] && <p>{bidi(item.answer[locale])}</p>}
               </details>
             ))}
