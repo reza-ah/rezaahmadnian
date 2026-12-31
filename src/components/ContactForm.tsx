@@ -5,42 +5,65 @@ import { useState, type FormEvent } from "react";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale } from "@/lib/types";
 
+type FormStatus = "idle" | "sending" | "success" | "error";
+
 /**
- * Contact form with no backend: submitting composes a mailto: link to
- * the site email with the visitor's details prefilled.
+ * Contact form: submits to POST /api/contact, which saves the message
+ * in Sanity («پیام‌های تماس» in the Studio) and emails a notification.
+ * Includes a honeypot field and a time trap against spam bots.
  */
 export default function ContactForm({
   locale,
   dict,
-  email,
 }: {
   locale: Locale;
   dict: Dictionary;
-  email: string;
+  /** Kept for compatibility with Footer; no longer used (no mailto). */
+  email?: string;
 }) {
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
   const [phone, setPhone] = useState("");
   const [type, setType] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [startedAt] = useState(() => Date.now());
 
-  const onSubmit = (event: FormEvent) => {
+  const sending = status === "sending";
+
+  const onSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    const subject =
-      locale === "fa"
-        ? `پروژهٔ طراحی${type ? ` — ${type}` : ""}`
-        : `Design project${type ? ` — ${type}` : ""}`;
-    const body = [
-      `${dict.formName}: ${name}`,
-      `${dict.formEmail}: ${from}`,
-      ...(phone ? [`${dict.formPhone}: ${phone}`] : []),
-      `${dict.formType}: ${type}`,
-      "",
-      message,
-    ].join("\n");
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
+    if (sending) return;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email: from,
+          phone,
+          projectType: type,
+          message,
+          locale,
+          website,
+          startedAt,
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+      } | null;
+      if (!response.ok || !data?.ok) throw new Error("submit failed");
+      setStatus("success");
+      setName("");
+      setFrom("");
+      setPhone("");
+      setType("");
+      setMessage("");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -60,6 +83,7 @@ export default function ContactForm({
             required
             autoComplete="name"
             placeholder={dict.formNamePlaceholder}
+            disabled={sending}
           />
         </label>
         <label>
@@ -77,6 +101,7 @@ export default function ContactForm({
             autoComplete="email"
             dir="ltr"
             placeholder={dict.formEmailPlaceholder}
+            disabled={sending}
           />
         </label>
       </div>
@@ -95,11 +120,16 @@ export default function ContactForm({
             inputMode="tel"
             className="phone-input"
             placeholder={dict.formPhonePlaceholder}
+            disabled={sending}
           />
         </label>
         <label>
           <span>{dict.formType}</span>
-          <select value={type} onChange={(e) => setType(e.target.value)}>
+          <select
+            value={type}
+            onChange={(e) => setType(e.target.value)}
+            disabled={sending}
+          >
             <option value="">{dict.formTypePlaceholder}</option>
             {dict.formTypes.map((option) => (
               <option key={option} value={option}>
@@ -111,25 +141,49 @@ export default function ContactForm({
       </div>
       <label>
         <span>
-            {dict.formMessage}{" "}
-            <span className="required-mark" aria-label={dict.requiredMark}>
-              *
-            </span>
+          {dict.formMessage}{" "}
+          <span className="required-mark" aria-label={dict.requiredMark}>
+            *
           </span>
+        </span>
         <textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
           placeholder={dict.formMessagePlaceholder}
           required
+          disabled={sending}
         />
       </label>
+      {/* Honeypot: hidden from people, bots fill it in. */}
+      <div className="hp-field" aria-hidden="true">
+        <label>
+          Website
+          <input
+            type="text"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
       <div className="form-actions">
-        <button type="submit" className="btn btn-gold">
-          {dict.formSend}
+        <button type="submit" className="btn btn-gold" disabled={sending}>
+          {sending ? dict.formSending : dict.formSend}
         </button>
         <span className="form-hint">{dict.formHint}</span>
       </div>
+      {status === "success" && (
+        <p className="form-status form-status-success" role="status">
+          {dict.formSuccess}
+        </p>
+      )}
+      {status === "error" && (
+        <p className="form-status form-status-error" role="alert">
+          {dict.formError}
+        </p>
+      )}
     </form>
   );
 }

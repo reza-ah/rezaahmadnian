@@ -11,6 +11,8 @@ const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET?.trim() || "production";
  * Embedded Sanity Studio, served at /studio.
  * When NEXT_PUBLIC_SANITY_PROJECT_ID is not set, the /studio page shows
  * setup instructions instead of mounting the Studio.
+ * Contact-form messages («پیام‌های تماس») sit at the top of the list,
+ * newest first; everything else keeps the default structure.
  */
 export default defineConfig({
   name: "rezaahmadnian",
@@ -18,7 +20,29 @@ export default defineConfig({
   projectId: projectId || "placeholder",
   dataset,
   basePath: "/studio",
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      structure: (S) =>
+        S.list()
+          .title("محتوا")
+          .items([
+            S.listItem()
+              .title("پیام‌های تماس")
+              .child(
+                S.documentTypeList("contactMessage")
+                  .title("پیام‌های تماس")
+                  .defaultOrdering([
+                    { field: "createdAt", direction: "desc" },
+                  ]),
+              ),
+            S.divider(),
+            ...S.documentTypeListItems().filter(
+              (item) => item.getId() !== "contactMessage",
+            ),
+          ]),
+    }),
+    visionTool(),
+  ],
   schema: {
     types: schemaTypes,
   },

@@ -64,10 +64,6 @@ export default function Hero({
                 </span>
               ))}
             </div>
-            <a className="scroll-hint" href="#works">
-              {dict.scroll}
-              <span className="line" aria-hidden="true" />
-            </a>
           </div>
         </div>
 

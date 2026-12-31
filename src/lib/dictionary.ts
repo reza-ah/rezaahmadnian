@@ -9,7 +9,6 @@ export interface Dictionary {
   contact: string;
   startProject: string;
   viewWorks: string;
-  scroll: string;
   selectedWorks: string;
   close: string;
   previous: string;
@@ -35,6 +34,9 @@ export interface Dictionary {
   formMessage: string;
   formSend: string;
   formHint: string;
+  formSending: string;
+  formSuccess: string;
+  formError: string;
   formTypes: string[];
   whatsapp: string;
   telegram: string;
@@ -89,7 +91,6 @@ export const dictionary: Record<Locale, Dictionary> = {
     contact: "تماس",
     startProject: "شروع یک پروژه",
     viewWorks: "دیدن نمونه‌کارها",
-    scroll: "اسکرول",
     selectedWorks: "آثار منتخب",
     close: "بستن",
     previous: "قبلی",
@@ -113,8 +114,11 @@ export const dictionary: Record<Locale, Dictionary> = {
     formEmail: "ایمیل شما",
     formType: "نوع پروژه",
     formMessage: "دربارهٔ پروژه‌تان بنویسید",
-    formSend: "ارسال با ایمیل",
-    formHint: "با زدن دکمه، برنامهٔ ایمیل شما با متن آماده باز می‌شود.",
+    formSend: "ارسال پیام",
+    formHint: "پیام شما همین‌جا ثبت می‌شود و مستقیم به دستم می‌رسد.",
+    formSending: "در حال ارسال…",
+    formSuccess: "پیام شما ثبت شد. به‌زودی پاسخ می‌دهم.",
+    formError: "ارسال ناموفق بود. لطفاً دوباره تلاش کنید یا از واتساپ پیام بدهید.",
     formTypes: [
       "طراحی انگشتر",
       "طراحی جواهر",
@@ -175,7 +179,6 @@ export const dictionary: Record<Locale, Dictionary> = {
     contact: "Contact",
     startProject: "Start a project",
     viewWorks: "View works",
-    scroll: "Scroll",
     selectedWorks: "Selected works",
     close: "Close",
     previous: "Previous",
@@ -199,8 +202,11 @@ export const dictionary: Record<Locale, Dictionary> = {
     formEmail: "Your email",
     formType: "Project type",
     formMessage: "Tell me about your project",
-    formSend: "Send by email",
-    formHint: "Submitting opens your email app with the message ready to send.",
+    formSend: "Send message",
+    formHint: "Your message is submitted right here and reaches me directly.",
+    formSending: "Sending…",
+    formSuccess: "Your message has been received. I will reply soon.",
+    formError: "Sending failed. Please try again, or message me on WhatsApp.",
     formTypes: [
       "Ring design",
       "Jeweled piece design",

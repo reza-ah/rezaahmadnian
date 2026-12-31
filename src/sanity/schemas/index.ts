@@ -1,3 +1,4 @@
+import { contactMessage } from "./contactMessage";
 import { faq, service, testimonial } from "./extras";
 import { localizedImage, localizedString, localizedText } from "./localized";
 import { profile } from "./profile";
@@ -14,4 +15,5 @@ export const schemaTypes = [
   testimonial,
   faq,
   siteSettings,
+  contactMessage,
 ];

@@ -1403,3 +1403,37 @@ html[lang="fa"] .detail-specs dt { letter-spacing: 0.02em; font-size: 0.98rem; }
   .lightbox-stage { grid-template-columns: minmax(0, 1fr); }
   .lightbox-figure img { height: min(calc(100dvh - 220px), 1200px); }
 }
+
+/* Contact form: submission states + honeypot */
+.hp-field {
+  position: absolute;
+  inset-inline-start: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.contact-form { position: relative; }
+.contact-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+.form-status {
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.75rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.form-status-success {
+  color: var(--gold-light);
+  border: 1px solid rgba(217, 188, 122, 0.55);
+  background: rgba(217, 188, 122, 0.1);
+}
+.form-status-error {
+  color: #ffb4a2;
+  border: 1px solid rgba(255, 180, 162, 0.55);
+  background: rgba(255, 140, 110, 0.1);
+}

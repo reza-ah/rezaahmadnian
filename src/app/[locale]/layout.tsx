@@ -36,6 +36,9 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    other: { "p:domain_verify": "5b3fbbc7dc7b65fd0745728decd33995" },
+  },
   icons: {
     icon: [{ url: "/icon.png", sizes: "512x512", type: "image/png" }],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
