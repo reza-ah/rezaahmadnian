@@ -9,6 +9,22 @@ import type {
 
 import Reveal from "./Reveal";
 
+/** Wrap Latin runs (MatrixGold, STL / 3DM) so bidi order stays sane in FA. */
+function bidi(text: string) {
+  const parts = text.split(
+    /([A-Za-z][A-Za-z0-9]*(?:\s*[/+&]\s*[A-Za-z0-9]+)*)/g,
+  );
+  return parts.map((part, i) =>
+    /^[A-Za-z]/.test(part) ? (
+      <bdi key={i} dir="ltr">
+        {part}
+      </bdi>
+    ) : (
+      part
+    ),
+  );
+}
+
 function pad(n: number): string {
   return String(n).padStart(2, "0");
 }
@@ -81,7 +97,7 @@ export function ServicesSection({
                 <h3 className="service-title">{service.title[locale]}</h3>
                 {service.description[locale] && (
                   <p className="service-text">
-                    {service.description[locale]}
+                    {bidi(service.description[locale])}
                   </p>
                 )}
               </article>
@@ -97,7 +113,7 @@ export function ServicesSection({
                 {processSteps.map((step, index) => (
                   <li key={index} className="process-step reveal">
                     <span className="process-num">{pad(index + 1)}</span>
-                    <p>{step[locale] || step.fa || step.en}</p>
+                    <p>{bidi(step[locale] || step.fa || step.en)}</p>
                   </li>
                 ))}
               </ol>
@@ -165,7 +181,7 @@ export function FaqSection({
             {faqs.map((item) => (
               <details key={item.id} className="faq-item reveal">
                 <summary>{item.question[locale]}</summary>
-                {item.answer[locale] && <p>{item.answer[locale]}</p>}
+                {item.answer[locale] && <p>{bidi(item.answer[locale])}</p>}
               </details>
             ))}
           </div>

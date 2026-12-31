@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import BackToWorks from "@/components/BackToWorks";
 import PageShell from "@/components/PageShell";
 import WorkGallery from "@/components/WorkGallery";
 import { getSiteContent } from "@/lib/content";
@@ -62,12 +63,10 @@ export default async function WorkDetailPage({
     <PageShell locale={locale} dict={dict} content={content}>
       <section className="section page-top band-stone" aria-label={work.title[locale]}>
         <div className="wrap">
-          <Link className="back-link" href={`/${locale}/works`}>
-            {locale === "fa" ? "→" : "←"} {dict.backToWorks}
-          </Link>
+          <BackToWorks locale={locale} label={dict.backToWorks} />
 
           <div className="detail-layout">
-            <WorkGallery locale={locale} dict={dict} work={work} />
+            <WorkGallery key={work.slug} locale={locale} dict={dict} work={work} />
 
             <div className="detail-info">
               <p className="detail-meta">
@@ -91,11 +90,11 @@ export default async function WorkDetailPage({
           {content.works.length > 2 && previous.id !== next.id && (
             <nav className="detail-pager" aria-label={dict.works}>
               <Link href={`/${locale}/works/${previous.slug}`}>
-                <span className="pager-label">← {dict.previousWork}</span>
+                <span className="pager-label">{locale === "fa" ? "→" : "←"} {dict.previousWork}</span>
                 <span className="pager-title">{previous.title[locale]}</span>
               </Link>
               <Link href={`/${locale}/works/${next.slug}`}>
-                <span className="pager-label">{dict.nextWork} →</span>
+                <span className="pager-label">{dict.nextWork} {locale === "fa" ? "←" : "→"}</span>
                 <span className="pager-title">{next.title[locale]}</span>
               </Link>
             </nav>

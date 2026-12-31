@@ -77,7 +77,7 @@ export default async function AboutPage({
               ))}
               <div className="about-tools reveal">
                 <span className="about-tools-label">{dict.tools}</span>
-                <span className="hero-tools">
+                <span className="hero-tools" dir="ltr">
                   {profile.tools.map((tool) => (
                     <span key={tool}>{tool}</span>
                   ))}

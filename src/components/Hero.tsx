@@ -43,7 +43,7 @@ export default function Hero({
             </Link>
           </div>
           <div className="hero-meta">
-            <div className="hero-tools" aria-label={dict.designOnly}>
+            <div className="hero-tools" dir="ltr" aria-label={dict.designOnly}>
               {profile.tools.map((tool) => (
                 <span key={tool}>{tool}</span>
               ))}

@@ -20,6 +20,8 @@ export interface WorkImage {
   alt: LocalizedString;
   /** Sanity LQIP data URI for blur-up placeholders, when available. */
   blurDataURL?: string;
+  width?: number;
+  height?: number;
 }
 
 export interface Work {

@@ -67,6 +67,11 @@ export interface Dictionary {
   formEmailPlaceholder: string;
   formMessagePlaceholder: string;
   requiredMark: string;
+  results: string;
+  formPhone: string;
+  formPhonePlaceholder: string;
+  formTypePlaceholder: string;
+  optional: string;
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
@@ -145,6 +150,11 @@ export const dictionary: Record<Locale, Dictionary> = {
     formEmailPlaceholder: "you@example.com",
     formMessagePlaceholder: "ایده، ابعاد تقریبی و زمان‌بندی پروژه را بنویسید…",
     requiredMark: "پر کردن این فیلد لازم است",
+    results: "نتایج نمونه‌کارها",
+    formPhone: "شماره تماس",
+    formPhonePlaceholder: "۰۹۱۲…",
+    formTypePlaceholder: "نوع پروژه را انتخاب کنید",
+    optional: "اختیاری",
   },
   en: {
     home: "Home",
@@ -195,7 +205,7 @@ export const dictionary: Record<Locale, Dictionary> = {
     linkedin: "LinkedIn",
     xLabel: "X (Twitter)",
     socialLinks: "Social media and contact links",
-    rights: "All works reserved.",
+    rights: "All rights reserved.",
     designOnly: "Jewelry design & 3D modeling",
     metaTitle: "Reza Ahmadnian | Jewelry Designer",
     metaDescription:
@@ -221,5 +231,10 @@ export const dictionary: Record<Locale, Dictionary> = {
     formEmailPlaceholder: "you@example.com",
     formMessagePlaceholder: "Your idea, approximate dimensions and timeline…",
     requiredMark: "required",
+    results: "Filtered works",
+    formPhone: "Phone",
+    formPhonePlaceholder: "+98 …",
+    formTypePlaceholder: "Choose a project type",
+    optional: "optional",
   },
 };

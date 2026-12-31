@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import type { Dictionary } from "@/lib/dictionary";
 import { tagGroupOf, tagGroups, tagLabel, workTags } from "@/lib/tags";
@@ -85,10 +85,23 @@ export default function WorksExplorer({
 
   const showFilters = works.length > 2;
 
+  // Restore list scroll when returning from a work detail page.
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("reza-works-restore") !== locale) return;
+      sessionStorage.removeItem("reza-works-restore");
+      const y = Number(sessionStorage.getItem(`reza-works-scroll:${locale}`));
+      if (y > 0) {
+        const t = setTimeout(() => window.scrollTo(0, y), 60);
+        return () => clearTimeout(t);
+      }
+    } catch {}
+  }, [locale]);
+
   return (
     <>
       <SectionHead
-        title={dict.allWorks}
+        title={active.size > 0 ? dict.results : dict.allWorks}
         eyebrow={dict.eyebrowWorks}
         count={filtered.length}
         countLabel={dict.worksCount}
@@ -144,7 +157,16 @@ export default function WorksExplorer({
           dict={dict}
         />
       ) : (
-        <p className="empty-note">{dict.noWorks}</p>
+        <div className="empty-state">
+          <p className="empty-note">{dict.noWorks}</p>
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => setActive(new Set())}
+          >
+            {dict.clearFilters} ✕
+          </button>
+        </div>
       )}
     </>
   );

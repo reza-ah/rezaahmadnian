@@ -36,8 +36,8 @@ const CONTENT_QUERY = /* groq */ `{
   },
   "works": *[_type == "project"] | order(order asc, _createdAt asc){
     _id, title, "slug": slug.current, line, tags, category, year,
-    "image": image{..., "lqip": asset->metadata.lqip},
-    "gallery": gallery[]{..., "lqip": asset->metadata.lqip},
+    "image": image{..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions},
+    "gallery": gallery[]{..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions},
     featured, featuredOrder, order
   },
   "settings": *[_type == "siteSettings"][0]{
@@ -63,6 +63,7 @@ interface SanityImage {
   asset?: unknown;
   alt?: SanityLocalized;
   lqip?: string;
+  dimensions?: { width?: number; height?: number };
 }
 
 interface SanityContentResult {
@@ -174,6 +175,8 @@ function mapImage(
       typeof image.lqip === "string" && image.lqip.startsWith("data:image")
         ? image.lqip
         : undefined,
+    width: image.dimensions?.width,
+    height: image.dimensions?.height,
   };
 }
 

@@ -108,7 +108,7 @@ export default async function HomePage({
           <WorksGrid locale={locale} works={selected} dict={dict} />
           <div className="section-more">
             <Link className="btn btn-ghost" href={`/${locale}/works`}>
-              {dict.allWorks} ↗
+              {dict.allWorks} <span className="arrow-up" aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default async function HomePage({
               <p className="about-text reveal">{profile.about[locale]}</p>
               <div className="about-more reveal">
                 <Link className="btn btn-ghost" href={`/${locale}/about`}>
-                  {dict.moreAbout} ↗
+                  {dict.moreAbout} <span className="arrow-up" aria-hidden="true">↗</span>
                 </Link>
               </div>
             </Reveal>

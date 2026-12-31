@@ -26,8 +26,14 @@ export default function WorkGallery({
 }) {
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
   const active = work.gallery[index] ?? work.gallery[0];
+
+  // Prev/next work navigation always lands at the top of the piece.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [work.slug]);
 
   const step = useCallback(
     (delta: number) =>
@@ -83,7 +89,7 @@ export default function WorkGallery({
               onClick={() => step(-1)}
               aria-label={dict.previous}
             >
-              <span className="chev">‹</span>
+              <span className="chev">{locale === "fa" ? "›" : "‹"}</span>
             </button>
             <button
               type="button"
@@ -91,7 +97,7 @@ export default function WorkGallery({
               onClick={() => step(1)}
               aria-label={dict.next}
             >
-              <span className="chev">›</span>
+              <span className="chev">{locale === "fa" ? "‹" : "›"}</span>
             </button>
             <span className="detail-counter" dir="ltr">
               {pad(index + 1)} / {pad(work.gallery.length)}
@@ -106,7 +112,7 @@ export default function WorkGallery({
               key={image.src}
               type="button"
               className={imageIndex === index ? "is-active" : ""}
-              onClick={() => setIndex(imageIndex)}
+              onClick={() => { setIndex(imageIndex); setZoomed(false); }}
               aria-label={`${work.title[locale]} — ${imageIndex + 1}`}
               aria-current={imageIndex === index}
             >
@@ -153,7 +159,7 @@ export default function WorkGallery({
                 onClick={() => step(-1)}
                 aria-label={dict.previous}
               >
-                <span className="chev">‹</span>
+                <span className="chev">{locale === "fa" ? "›" : "‹"}</span>
               </button>
             )}
 
@@ -162,6 +168,11 @@ export default function WorkGallery({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 key={active.src}
+                className={zoomed ? "is-zoomed" : ""}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setZoomed((z) => !z);
+                }}
                 src={active.src}
                 alt={active.alt[locale]}
                 style={
@@ -183,7 +194,7 @@ export default function WorkGallery({
                 onClick={() => step(1)}
                 aria-label={dict.next}
               >
-                <span className="chev">›</span>
+                <span className="chev">{locale === "fa" ? "‹" : "›"}</span>
               </button>
             )}
           </div>
@@ -198,7 +209,7 @@ export default function WorkGallery({
                   key={image.src}
                   type="button"
                   className={imageIndex === index ? "is-active" : ""}
-                  onClick={() => setIndex(imageIndex)}
+                  onClick={() => { setIndex(imageIndex); setZoomed(false); }}
                   aria-label={`${work.title[locale]} — ${imageIndex + 1}`}
                   aria-current={imageIndex === index}
                 >

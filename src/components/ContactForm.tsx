@@ -20,18 +20,20 @@ export default function ContactForm({
 }) {
   const [name, setName] = useState("");
   const [from, setFrom] = useState("");
-  const [type, setType] = useState(dict.formTypes[0]);
+  const [phone, setPhone] = useState("");
+  const [type, setType] = useState("");
   const [message, setMessage] = useState("");
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
     const subject =
       locale === "fa"
-        ? `پروژهٔ طراحی — ${type}`
-        : `Design project — ${type}`;
+        ? `پروژهٔ طراحی${type ? ` — ${type}` : ""}`
+        : `Design project${type ? ` — ${type}` : ""}`;
     const body = [
       `${dict.formName}: ${name}`,
       `${dict.formEmail}: ${from}`,
+      ...(phone ? [`${dict.formPhone}: ${phone}`] : []),
       `${dict.formType}: ${type}`,
       "",
       message,
@@ -78,16 +80,32 @@ export default function ContactForm({
           />
         </label>
       </div>
-      <label>
-        <span>{dict.formType}</span>
-        <select value={type} onChange={(e) => setType(e.target.value)}>
-          {dict.formTypes.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="form-row">
+        <label>
+          <span>
+            {dict.formPhone} <span className="optional-mark">({dict.optional})</span>
+          </span>
+          <input
+            type="tel"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            autoComplete="tel"
+            dir="ltr"
+            placeholder={dict.formPhonePlaceholder}
+          />
+        </label>
+        <label>
+          <span>{dict.formType}</span>
+          <select value={type} onChange={(e) => setType(e.target.value)}>
+            <option value="">{dict.formTypePlaceholder}</option>
+            {dict.formTypes.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
       <label>
         <span>
             {dict.formMessage}{" "}

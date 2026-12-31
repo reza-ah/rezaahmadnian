@@ -57,7 +57,7 @@ export const defaultProcess: LocalizedString[] = [
     en: "Revisions: adjustments are made until the form is exactly what you want.",
   },
   {
-    fa: "تحویل: فایل نهایی (STL / 3DM / رندر) آمادهٔ تولید تحویل داده می‌شود.",
+    fa: "تحویل: فایل نهایی آمادهٔ تولید، شامل STL و 3DM، همراه با رندر تحویل داده می‌شود.",
     en: "Delivery: final production-ready files (STL / 3DM / renders) are handed over.",
   },
 ];

@@ -59,19 +59,29 @@ export default function WorksGrid({
       {works.map((work, index) => {
         const labels = workLabels(work, locale);
         const main = work.gallery[0];
+        const landscape =
+          main?.width && main?.height ? main.width > main.height * 1.12 : false;
         return (
           <article key={work.id} className="work reveal">
             <Link
               className="work-link"
               href={`/${locale}/works/${work.slug}`}
+              onClick={() => {
+                try {
+                  sessionStorage.setItem(
+                    `reza-works-scroll:${locale}`,
+                    String(window.scrollY),
+                  );
+                } catch {}
+              }}
               aria-label={`${dict.viewWork}: ${work.title[locale]}`}
             >
-              <span className="work-media">
+              <span className={`work-media${landscape ? " is-landscape" : ""}`}>
                 <Image
                   src={work.image}
                   alt={work.imageAlt[locale]}
                   fill
-                  sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 560px"
+                  sizes="(max-width: 760px) 46vw, (max-width: 1100px) 46vw, 400px"
                   placeholder={main?.blurDataURL ? "blur" : "empty"}
                   blurDataURL={main?.blurDataURL}
                 />
