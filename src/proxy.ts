@@ -8,6 +8,8 @@ import { defaultLocale, isLocale, localeCookie } from "@/lib/types";
  *   /works          -> /fa/works
  *   /works/eagle    -> /fa/works/eagle
  *   /about          -> /fa/about
+ *   /journal        -> /fa/journal
+ *   /journal/post   -> /fa/journal/post
  *   /contact        -> /fa#contact
  */
 export function proxy(request: NextRequest) {
@@ -24,5 +26,12 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/works", "/works/:path*", "/about", "/contact"],
+  matcher: [
+    "/works",
+    "/works/:path*",
+    "/about",
+    "/contact",
+    "/journal",
+    "/journal/:path*",
+  ],
 };
