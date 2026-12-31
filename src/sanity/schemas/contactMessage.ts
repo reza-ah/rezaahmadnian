@@ -33,6 +33,16 @@ export const contactMessage = defineType({
       title: "نوع پروژه",
       type: "string",
       readOnly: true,
+      options: {
+        list: [
+          { title: "طراحی", value: "طراحی" },
+          { title: "مدل‌سازی", value: "مدل‌سازی" },
+          { title: "مشاوره", value: "مشاوره" },
+          { title: "Design", value: "Design" },
+          { title: "3D Modeling", value: "3D Modeling" },
+          { title: "Consultation", value: "Consultation" },
+        ],
+      },
     }),
     defineField({
       name: "message",

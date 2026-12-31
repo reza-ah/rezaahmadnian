@@ -23,6 +23,35 @@ export default function TopBar({
 }) {
   const pathname = usePathname() ?? `/${locale}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Track the mobile breakpoint so the closed overlay nav can be made
+  // inert (unfocusable) on phones without hiding the desktop nav.
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 860px)");
+    const update = () => {
+      setIsMobile(query.matches);
+      if (!query.matches) setMenuOpen(false);
+    };
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  // While the mobile menu is open: lock page scroll, close on Escape.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   // Remember the language the visitor is reading in; the root URL
   // redirects to it next time.
@@ -85,6 +114,8 @@ export default function TopBar({
           id="main-nav"
           className={`main-nav${menuOpen ? " is-open" : ""}`}
           aria-label={dict.menu}
+          aria-hidden={isMobile && !menuOpen}
+          inert={isMobile && !menuOpen}
         >
           {navItems.map((item) => (
             <Link

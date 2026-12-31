@@ -28,6 +28,16 @@ export const dynamic = "force-dynamic";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/** The only project types the contact form offers (FA + EN labels). */
+const PROJECT_TYPES = new Set([
+  "طراحی",
+  "مدل‌سازی",
+  "مشاوره",
+  "Design",
+  "3D Modeling",
+  "Consultation",
+]);
+
 /** Basic in-memory rate limit: max 5 submissions per IP per 15 minutes. */
 const RATE_LIMIT = 5;
 const RATE_WINDOW_MS = 15 * 60 * 1000;
@@ -187,7 +197,8 @@ export async function POST(request: Request) {
   if (
     payload.name.length < 2 ||
     !EMAIL_RE.test(payload.email) ||
-    payload.message.length < 5
+    payload.message.length < 5 ||
+    (payload.projectType !== "" && !PROJECT_TYPES.has(payload.projectType))
   ) {
     return NextResponse.json(
       { ok: false, error: "validation" },

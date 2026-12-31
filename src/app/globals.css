@@ -1437,3 +1437,37 @@ html[lang="fa"] .detail-specs dt { letter-spacing: 0.02em; font-size: 0.98rem; }
   border: 1px solid rgba(255, 180, 162, 0.55);
   background: rgba(255, 140, 110, 0.1);
 }
+
+/* ---------- v12: mobile menu + project types ---------- */
+/* Root cause of the broken phone menu: backdrop-filter on .topbar-inner
+   makes it the containing block for the position:fixed .main-nav overlay
+   (notably on iOS Safari), so inset:0 sized the menu to the pill instead
+   of the viewport. The pill is 98.5% opaque already, so drop the blur on
+   mobile. The overlay also gets its own scroll (short screens cut the
+   links off with justify-content:center), visibility toggling so the
+   closed menu is truly hidden, and dvh height for mobile browser chrome. */
+@media (max-width: 860px) {
+  .topbar-inner {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .brand, .menu-button { position: relative; z-index: 3; }
+  .main-nav {
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+    gap: clamp(1.1rem, 3.5vh, 2rem);
+    padding: 6.5rem 1.5rem 2.5rem;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .main-nav.is-open {
+    visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+  .main-nav > a { flex-shrink: 0; }
+}
