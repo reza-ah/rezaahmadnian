@@ -6,7 +6,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Work } from "@/lib/types";
 
-import BidiText from "./BidiText";
 
 function pad(n: number): string {
   return String(n).padStart(2, "0");
@@ -29,6 +28,14 @@ export default function WorkGallery({
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const [zoomed, setZoomed] = useState(false);
+  const [origin, setOrigin] = useState("50% 50%");
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const dragRef = useRef<{ x: number; y: number; panX: number; panY: number; moved: boolean } | null>(null);
+  const resetZoom = useCallback(() => {
+    setZoomed(false);
+    setPan({ x: 0, y: 0 });
+    setOrigin("50% 50%");
+  }, []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const active = work.gallery[index] ?? work.gallery[0];
   const ratio =
@@ -50,18 +57,20 @@ export default function WorkGallery({
   }, [work.slug]);
 
   const step = useCallback(
-    (delta: number) =>
+    (delta: number) => {
+      resetZoom();
       setIndex(
         (current) =>
           (current + delta + work.gallery.length) % work.gallery.length,
-      ),
-    [work.gallery.length],
+      );
+    },
+    [work.gallery.length, resetZoom],
   );
 
   useEffect(() => {
     if (!lightbox) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setLightbox(false);
+      if (event.key === "Escape") { setLightbox(false); resetZoom(); }
       if (event.key === "ArrowRight") step(locale === "fa" ? -1 : 1);
       if (event.key === "ArrowLeft") step(locale === "fa" ? 1 : -1);
     };
@@ -73,7 +82,7 @@ export default function WorkGallery({
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = previousOverflow;
     };
-  }, [lightbox, step, locale]);
+  }, [lightbox, step, locale, resetZoom]);
 
   return (
     <div className="detail-gallery">
@@ -89,7 +98,7 @@ export default function WorkGallery({
         <button
           type="button"
           className="detail-main-button"
-          onClick={() => setLightbox(true)}
+          onClick={() => { resetZoom(); setLightbox(true); }}
           aria-label={`${dict.viewWork}: ${work.title[locale]}`}
         >
           <Image
@@ -140,7 +149,7 @@ export default function WorkGallery({
               key={image.src}
               type="button"
               className={imageIndex === index ? "is-active" : ""}
-              onClick={() => { setIndex(imageIndex); setZoomed(false); }}
+              onClick={() => { setIndex(imageIndex); resetZoom(); }}
               aria-label={`${work.title[locale]} — ${imageIndex + 1}`}
               aria-current={imageIndex === index}
             >
@@ -163,7 +172,7 @@ export default function WorkGallery({
           role="dialog"
           aria-modal="true"
           aria-label={work.title[locale]}
-          onClick={() => setLightbox(false)}
+          onClick={() => { setLightbox(false); resetZoom(); }}
         >
           <div className="lightbox-top">
             <span dir="ltr" className="lightbox-counter">
@@ -173,7 +182,7 @@ export default function WorkGallery({
               ref={closeRef}
               type="button"
               className="lightbox-close"
-              onClick={() => setLightbox(false)}
+              onClick={() => { setLightbox(false); resetZoom(); }}
             >
               {dict.close} ✕
             </button>
@@ -192,9 +201,6 @@ export default function WorkGallery({
             )}
 
             <figure className="lightbox-figure">
-              <span dir="ltr" className="lightbox-counter lightbox-counter--inside">
-                {pad(index + 1)} / {pad(work.gallery.length)}
-              </span>
               <span className="zoom-hint zoom-hint--lightbox" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="10.5" cy="10.5" r="6.5" />
@@ -207,21 +213,70 @@ export default function WorkGallery({
               <img
                 key={active.src}
                 className={zoomed ? "is-zoomed" : ""}
+                role="button"
+                tabIndex={0}
+                aria-pressed={zoomed}
+                aria-label={zoomed ? dict.zoomOut : dict.zoomIn}
+                draggable={false}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setZoomed((z) => !z);
+                  if (dragRef.current?.moved) return;
+                  if (!zoomed) {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setOrigin(
+                      `${((e.clientX - rect.left) / rect.width) * 100}% ${((e.clientY - rect.top) / rect.height) * 100}%`,
+                    );
+                    setPan({ x: 0, y: 0 });
+                    setZoomed(true);
+                  } else {
+                    resetZoom();
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    if (zoomed) resetZoom();
+                    else setZoomed(true);
+                  }
+                }}
+                onPointerDown={(e) => {
+                  if (!zoomed) return;
+                  dragRef.current = {
+                    x: e.clientX, y: e.clientY,
+                    panX: pan.x, panY: pan.y, moved: false,
+                  };
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  const drag = dragRef.current;
+                  if (!drag || !zoomed) return;
+                  const dx = e.clientX - drag.x;
+                  const dy = e.clientY - drag.y;
+                  if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+                  setPan({
+                    x: Math.max(-320, Math.min(320, drag.panX + dx)),
+                    y: Math.max(-320, Math.min(320, drag.panY + dy)),
+                  });
+                }}
+                onPointerUp={() => {
+                  // Keep `moved` until the click event has fired.
+                  setTimeout(() => { dragRef.current = null; }, 0);
                 }}
                 src={active.src}
                 alt={active.alt[locale]}
-                style={
-                  active.blurDataURL
+                style={{
+                  transformOrigin: origin,
+                  transform: zoomed
+                    ? `translate(${pan.x}px, ${pan.y}px) scale(2.2)`
+                    : undefined,
+                  ...(active.blurDataURL
                     ? {
                         backgroundImage: `url(${active.blurDataURL})`,
                         backgroundSize: "cover",
                         backgroundPosition: "center",
                       }
-                    : undefined
-                }
+                    : {}),
+                }}
               />
             </figure>
 
@@ -247,7 +302,7 @@ export default function WorkGallery({
                   key={image.src}
                   type="button"
                   className={imageIndex === index ? "is-active" : ""}
-                  onClick={() => { setIndex(imageIndex); setZoomed(false); }}
+                  onClick={() => { setIndex(imageIndex); resetZoom(); }}
                   aria-label={`${work.title[locale]} — ${imageIndex + 1}`}
                   aria-current={imageIndex === index}
                 >
@@ -258,12 +313,6 @@ export default function WorkGallery({
             </div>
           )}
 
-          <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
-            <h3 className="lightbox-title"><BidiText text={work.title[locale]} /></h3>
-            {work.line[locale] && (
-              <p className="lightbox-line"><BidiText text={work.line[locale]} /></p>
-            )}
-          </div>
         </div>
       )}
     </div>

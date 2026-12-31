@@ -36,7 +36,46 @@ export default function WorksExplorer({
     return new Set(initialTags.filter((value) => known.has(value)));
   });
 
+  const matches = useCallback(
+    (selection: Set<string>) => {
+      if (selection.size === 0) return works;
+      const byGroup = new Map<string, string[]>();
+      for (const value of selection) {
+        const group = tagGroupOf(value);
+        byGroup.set(group, [...(byGroup.get(group) ?? []), value]);
+      }
+      return works.filter((work) =>
+        [...byGroup.values()].every((values) =>
+          values.some((value) => work.tags.includes(value)),
+        ),
+      );
+    },
+    [works],
+  );
+
+  const filtered = useMemo(() => matches(active), [matches, active]);
+
+  // Faceted counts: each chip shows how many works it would yield
+  // given the OTHER groups' current picks, so impossible
+  // combinations read 0 and can be disabled instead of emptying
+  // the grid. Tags with no works at all stay hidden.
   const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const group of tagGroups) {
+      for (const value of group.values) {
+        if (active.has(value)) {
+          map.set(value, filtered.length);
+          continue;
+        }
+        const trial = new Set(active);
+        trial.add(value);
+        map.set(value, matches(trial).length);
+      }
+    }
+    return map;
+  }, [active, filtered.length, matches]);
+
+  const totalCounts = useMemo(() => {
     const map = new Map<string, number>();
     for (const work of works) {
       for (const tag of work.tags) {
@@ -45,20 +84,6 @@ export default function WorksExplorer({
     }
     return map;
   }, [works]);
-
-  const filtered = useMemo(() => {
-    if (active.size === 0) return works;
-    const byGroup = new Map<string, string[]>();
-    for (const value of active) {
-      const group = tagGroupOf(value);
-      byGroup.set(group, [...(byGroup.get(group) ?? []), value]);
-    }
-    return works.filter((work) =>
-      [...byGroup.values()].every((values) =>
-        values.some((value) => work.tags.includes(value)),
-      ),
-    );
-  }, [works, active]);
 
   const setActive = useCallback(
     (next: Set<string>) => {
@@ -90,6 +115,19 @@ export default function WorksExplorer({
 
   const showFilters = works.length > 2;
 
+  // Clean unknown/duplicate tags out of the URL on first load.
+  useEffect(() => {
+    const known = new Set(workTags.map((tag) => tag.value));
+    const cleaned = [...new Set(initialTags.filter((v) => known.has(v)))];
+    if (cleaned.join(",") !== initialTags.join(",")) {
+      const query = cleaned.length ? `?tag=${cleaned.join(",")}` : "";
+      try {
+        window.history.replaceState(null, "", `${pathname}${query}`);
+      } catch {}
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Restore list scroll when returning from a work detail page.
   useEffect(() => {
     try {
@@ -118,7 +156,7 @@ export default function WorksExplorer({
         <div className="filter-groups" role="group" aria-label={dict.filterBy}>
           {tagGroups.map((group) => {
             const tags = group.values.filter(
-              (value) => (counts.get(value) ?? 0) > 0,
+              (value) => (totalCounts.get(value) ?? 0) > 0,
             );
             if (tags.length === 0) return null;
             return (
@@ -133,6 +171,9 @@ export default function WorksExplorer({
                       type="button"
                       className={`chip${active.has(value) ? " is-active" : ""}`}
                       aria-pressed={active.has(value)}
+                      disabled={
+                        !active.has(value) && (counts.get(value) ?? 0) === 0
+                      }
                       onClick={() => toggle(value)}
                     >
                       {tagLabel(value, locale)}

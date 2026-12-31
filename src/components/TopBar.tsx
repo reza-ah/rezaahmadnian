@@ -23,6 +23,16 @@ export default function TopBar({
 }) {
   const pathname = usePathname() ?? `/${locale}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hash, setHash] = useState("");
+
+  // Track #contact so the Contact nav item can show its active state
+  // (hash links never change pathname).
+  useEffect(() => {
+    const update = () => setHash(window.location.hash);
+    update();
+    window.addEventListener("hashchange", update);
+    return () => window.removeEventListener("hashchange", update);
+  }, [pathname]);
   const [isMobile, setIsMobile] = useState(false);
 
   // Track the mobile breakpoint so the closed overlay nav can be made
@@ -69,8 +79,10 @@ export default function TopBar({
   ];
 
   const isCurrent = (href: string, exact: boolean) => {
-    const path = href.split("#")[0];
-    return exact ? pathname === path : pathname.startsWith(path) && !href.includes("#");
+    const [path, fragment] = href.split("#");
+    if (fragment) return pathname === path && hash === `#${fragment}`;
+    if (exact) return pathname === path && hash !== "#contact";
+    return pathname.startsWith(path);
   };
 
   /** Same page in the other language. */
@@ -122,7 +134,10 @@ export default function TopBar({
               key={item.href}
               href={item.href}
               aria-current={isCurrent(item.href, item.exact) ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
+              onClick={() => {
+                setMenuOpen(false);
+                setHash(item.href.includes("#") ? "#contact" : "");
+              }}
             >
               {item.label}
             </Link>

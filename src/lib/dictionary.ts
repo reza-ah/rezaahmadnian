@@ -75,6 +75,8 @@ export interface Dictionary {
   formTypePlaceholder: string;
   optional: string;
   zoom: string;
+  zoomIn: string;
+  zoomOut: string;
   views: string;
   categoryLabel: string;
   yearLabel: string;
@@ -160,6 +162,8 @@ export const dictionary: Record<Locale, Dictionary> = {
     formTypePlaceholder: "نوع پروژه را انتخاب کنید",
     optional: "اختیاری",
     zoom: "بزرگ‌نمایی",
+    zoomIn: "بزرگ‌نمایی تصویر",
+    zoomOut: "کوچک‌نمایی تصویر",
     views: "نما",
     categoryLabel: "دسته‌بندی",
     yearLabel: "سال",
@@ -243,6 +247,8 @@ export const dictionary: Record<Locale, Dictionary> = {
     formTypePlaceholder: "Choose a project type",
     optional: "optional",
     zoom: "Zoom",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
     views: "views",
     categoryLabel: "Category",
     yearLabel: "Year",

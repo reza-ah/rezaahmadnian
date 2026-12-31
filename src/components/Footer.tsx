@@ -22,15 +22,13 @@ export default function Footer({
   const whatsappDisplay = whatsappNumber
     ? `+${whatsappNumber.replace(/(\d{2})(\d{3})(\d{3})(\d{4})/, "$1 $2 $3 $4")}`
     : "";
-  const subject =
-    locale === "fa" ? "پروژهٔ طراحی جواهرات" : "Jewelry design project";
 
   return (
     <footer className="footer" id="contact">
       <div className="wrap">
         <a
           className="footer-cta"
-          href={`mailto:${settings.email}?subject=${encodeURIComponent(subject)}`}
+          href="#contact"
         >
           {dict.startProject} <span className="arrow">↗</span>
         </a>

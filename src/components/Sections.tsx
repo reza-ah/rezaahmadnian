@@ -171,7 +171,7 @@ export function FaqSection({
           <div className="faq-list">
             {faqs.map((item) => (
               <details key={item.id} className="faq-item reveal">
-                <summary>{bidi(item.question[locale])}</summary>
+                <summary><span className="faq-question">{bidi(item.question[locale])}</span></summary>
                 {item.answer[locale] && <p>{bidi(item.answer[locale])}</p>}
               </details>
             ))}

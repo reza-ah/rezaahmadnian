@@ -258,8 +258,17 @@ function mapWorks(raw: SanityContentResult["works"]): Work[] {
       }
     }
     if (gallery.length === 0) {
-      gallery.push({ src: placeholderHeroImage, alt: title });
+      gallery.push({ src: placeholderHeroImage, alt: descriptiveAlt });
     }
+    // Descriptive alt per view: title + categories + view number.
+    gallery.forEach((image, viewIndex) => {
+      if (gallery.length > 1) {
+        image.alt = {
+          fa: `${image.alt.fa} — نمای ${viewIndex + 1} از ${gallery.length}`,
+          en: `${image.alt.en} — view ${viewIndex + 1} of ${gallery.length}`,
+        };
+      }
+    });
 
     return {
       id: work._id,
@@ -321,7 +330,11 @@ function mapFaqs(raw: SanityContentResult["faqs"]): Faq[] {
   const faqs = (raw ?? [])
     .map((item) => ({
       id: item._id,
-      question: titleLocalized(item.question),
+      question: (() => {
+        const q = titleLocalized(item.question);
+        // English never has a space before "?".
+        return { fa: q.fa, en: q.en.replace(/\s+\?/g, "?") };
+      })(),
       answer: plainLocalized(item.answer),
     }))
     .filter((item) => item.question.fa || item.question.en);

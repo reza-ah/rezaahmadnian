@@ -92,7 +92,7 @@ export default function WorksGrid({
               aria-label={`${dict.viewWork}: ${work.title[locale]}`}
             >
               <span
-                className="work-media"
+                className={`work-media${ratio >= 1.12 ? " is-wide" : ""}`}
                 style={{
                   aspectRatio: aspect,
                   ...(main?.blurDataURL
@@ -119,11 +119,16 @@ export default function WorksGrid({
                   <BidiText text={work.title[locale]} />
                 </span>
                 <span className="work-cat">
-                  {[...labels, work.year].filter(Boolean).map((label) => (
+                  {labels.map((label) => (
                     <span key={label} className="work-cat-label">
                       {label}
                     </span>
                   ))}
+                  {work.year && (
+                    <span className="work-cat-label work-year" dir="ltr">
+                      {work.year}
+                    </span>
+                  )}
                 </span>
               </span>
             </Link>

@@ -1471,3 +1471,58 @@ html[lang="fa"] .detail-specs dt { letter-spacing: 0.02em; font-size: 0.98rem; }
   }
   .main-nav > a { flex-shrink: 0; }
 }
+
+/* ---------- final audit patch ---------- */
+/* Lightbox above the floating header pill, fully opaque (no ghost) */
+.lightbox {
+  z-index: 200;
+  background: #080807;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.lightbox-figure { overflow: hidden; }
+.lightbox-figure img { touch-action: none; user-select: none; }
+.lightbox-figure img.is-zoomed { transform: scale(2.2); cursor: grab; }
+.lightbox-figure img.is-zoomed:active { cursor: grabbing; }
+.lightbox-figure img:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+/* Disabled impossible filter combos */
+.chip:disabled { opacity: 0.38; cursor: not-allowed; }
+.chip:disabled:hover { border-color: inherit; }
+
+/* FAQ: summary never justified */
+.faq-item summary { text-align: start; }
+.faq-item p { text-align: start; }
+
+/* Detail: no mobile overflow; gallery/info shrink inside the grid */
+.detail-layout > *, .detail-gallery, .detail-info { min-width: 0; max-width: 100%; }
+.detail-main, .detail-thumbs { max-width: 100%; }
+.detail-nav.prev { inset-inline-start: 0.5rem; }
+.detail-nav.next { inset-inline-end: 0.5rem; }
+
+/* Wide pieces (necklace): breathing room inside the frame */
+.work-media.is-wide img { padding: 5% 6%; box-sizing: border-box; }
+.detail-main-button > img { padding: 2.5%; box-sizing: border-box; }
+
+/* Cards: calmer title/meta, year never orphans */
+.work-caption { row-gap: 0.35rem; align-items: start; }
+.work-title { overflow-wrap: break-word; }
+.work-cat { line-height: 1.5; }
+.work-year { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Tiny text floor: 12px */
+.hero-tools { font-size: 0.78rem; }
+.work-cat, .chip-count, .filter-group-label { font-size: max(0.75rem, 12px); }
+@media (max-width: 760px) {
+  .hero-tools { font-size: 0.75rem; }
+  .work-cat { font-size: 0.75rem; }
+  .work-caption { padding: 0.7rem 0.3rem 0.3rem; }
+  .detail-layout { gap: 1.6rem; }
+  .detail-info { padding: 1.2rem; }
+}
+@media (max-width: 400px) {
+  .hero-tools { font-size: 0.75rem; }
+  .work-cat { font-size: 0.75rem; }
+}
+.faq-question { flex: 1 1 auto; min-width: 0; text-align: start; }
+.faq-item summary::after { flex-shrink: 0; }
