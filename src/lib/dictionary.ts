@@ -132,15 +132,15 @@ export const dictionary: Record<Locale, Dictionary> = {
     socialLinks: "شبکه‌های اجتماعی و راه‌های تماس",
     rights: "تمامی حقوق آثار محفوظ است.",
     designOnly: "طراحی و مدل‌سازی سه‌بعدی جواهرات",
-    metaTitle: "رضا احمدنیان | طراح جواهرات",
+    metaTitle: "رضا احمدنیان | طراح جواهرات و مدل‌سازی سه‌بعدی",
     metaDescription:
-      "پورتفولیوی رضا احمدنیان، طراح جواهرات؛ طراحی و مدل‌سازی سه‌بعدی با MatrixGold، Rhino و ZBrush برای برندها و پروژه‌های شخصی.",
-    worksMetaTitle: "نمونه‌کارها | رضا احمدنیان",
+      "رضا احمدنیان، طراح جواهرات از سال ۱۳۸۸؛ طراحی انگشتر سفارشی، مدل‌سازی سه‌بعدی جواهرات و خدمات CAD با MatrixGold، Rhino و ZBrush برای برندها و پروژه‌های شخصی.",
+    worksMetaTitle: "نمونه‌کارهای طراحی جواهرات | رضا احمدنیان",
     worksMetaDescription:
-      "همه نمونه‌کارهای طراحی و مدل‌سازی سه‌بعدی جواهرات رضا احمدنیان؛ انگشتر، گردنبند، دستبند و جواهر.",
-    aboutMetaTitle: "درباره من | رضا احمدنیان",
+      "نمونه‌کارهای رضا احمدنیان در طراحی و مدل‌سازی سه‌بعدی جواهرات؛ طراحی انگشتر سفارشی، گردنبند، آویز و قطعه‌های جواهر آمادهٔ تولید.",
+    aboutMetaTitle: "درباره رضا احمدنیان | طراح جواهرات",
     aboutMetaDescription:
-      "دربارهٔ رضا احمدنیان، طراح جواهرات و مدل‌ساز سه‌بعدی با MatrixGold، Rhino و ZBrush.",
+      "رضا احمدنیان، طراح جواهرات، مدل‌ساز سه‌بعدی و طلاساز از سال ۱۳۸۸؛ همکاری با برندهایی در ایران و خارج از ایران و ارائهٔ خدمات طراحی، مدل‌سازی و مشاوره.",
     eyebrowSelected: "نمونه‌کارها",
     eyebrowWorks: "پورتفولیو",
     eyebrowAbout: "طراح جواهرات",
@@ -217,15 +217,15 @@ export const dictionary: Record<Locale, Dictionary> = {
     socialLinks: "Social media and contact links",
     rights: "All rights reserved.",
     designOnly: "Jewelry design & 3D modeling",
-    metaTitle: "Reza Ahmadnian | Jewelry Designer",
+    metaTitle: "Reza Ahmadnian | Jewelry Designer & 3D Jewelry Modeling",
     metaDescription:
-      "Portfolio of Reza Ahmadnian, jewelry designer — jewelry design and 3D CAD modeling in MatrixGold, Rhino and ZBrush for brands and private commissions.",
-    worksMetaTitle: "Works | Reza Ahmadnian",
+      "Reza Ahmadnian is a jewelry designer working since 2009, offering custom ring design, 3D jewelry modeling and jewelry CAD services in MatrixGold, Rhino and ZBrush.",
+    worksMetaTitle: "Jewelry Design Portfolio | Reza Ahmadnian",
     worksMetaDescription:
-      "All jewelry design and 3D CAD works by Reza Ahmadnian — rings, necklaces, bracelets and jeweled pieces.",
-    aboutMetaTitle: "About me | Reza Ahmadnian",
+      "Jewelry design portfolio by Reza Ahmadnian: custom ring design, necklaces, pendants and production-ready 3D jewelry CAD models.",
+    aboutMetaTitle: "About Reza Ahmadnian | Jewelry Designer",
     aboutMetaDescription:
-      "About Reza Ahmadnian, jewelry designer and 3D modeler working in MatrixGold, Rhino and ZBrush.",
+      "About Reza Ahmadnian, jewelry designer, 3D modeler and goldsmith since 2009, collaborating with brands in Iran and abroad; design, modeling and consultation services.",
     eyebrowSelected: "Portfolio",
     eyebrowWorks: "Portfolio",
     eyebrowAbout: "Jewelry designer",

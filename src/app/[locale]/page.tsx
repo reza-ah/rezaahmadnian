@@ -18,11 +18,11 @@ import {
   featuredWorks,
   getSiteContent,
   heroImageFor,
-  siteUrl,
 } from "@/lib/content";
 import { dictionary } from "@/lib/dictionary";
 import { pageMetadata } from "@/lib/metadata";
-import { isLocale, type Locale } from "@/lib/types";
+import { siteJsonLd } from "@/lib/seo";
+import { isLocale } from "@/lib/types";
 
 /** Refresh Sanity content at most once a minute (ISR), so newly
  * published works appear quickly without a redeploy. */
@@ -47,30 +47,6 @@ export async function generateMetadata({
   });
 }
 
-function personJsonLd(
-  locale: Locale,
-  content: Awaited<ReturnType<typeof getSiteContent>>,
-) {
-  const { profile, settings } = content;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: profile.name[locale],
-    alternateName: locale === "fa" ? profile.name.en : profile.name.fa,
-    jobTitle: profile.role[locale],
-    description: profile.about[locale],
-    url: `${siteUrl}/${locale}`,
-    email: settings.email,
-    sameAs: [
-      settings.instagramUrl,
-      settings.pinterestUrl,
-      settings.linkedinUrl,
-      settings.xUrl,
-    ].filter(Boolean),
-    knowsAbout: ["Jewelry design", "Jewelry CAD modeling", ...profile.tools],
-  };
-}
-
 export default async function HomePage({
   params,
 }: {
@@ -88,7 +64,7 @@ export default async function HomePage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(personJsonLd(locale, content)),
+          __html: JSON.stringify(siteJsonLd(locale, content)),
         }}
       />
       <Hero

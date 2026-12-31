@@ -429,5 +429,5 @@ export function heroImageFor(content: SiteContent): {
 }
 
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://rezaahmadnian.ir"
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.rezaahmadnian.ir"
 ).replace(/\/$/, "");

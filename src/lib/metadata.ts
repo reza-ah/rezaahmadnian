@@ -24,6 +24,12 @@ export function pageMetadata({
   return {
     title,
     description,
+    keywords:
+      locale === "fa"
+        ? ["رضا احمدنیان","طراح جواهرات","مدل‌سازی سه‌بعدی جواهرات","طراحی انگشتر سفارشی","خدمات CAD جواهرات"]
+        : ["Reza Ahmadnian","jewelry designer","3D jewelry modeling","custom ring design","jewelry CAD services"],
+    authors: [{ name: "Reza Ahmadnian", url: siteUrl }],
+    creator: "Reza Ahmadnian",
     alternates: {
       canonical: `/${locale}${path}`,
       languages: {
@@ -40,7 +46,7 @@ export function pageMetadata({
       siteName: "Reza Ahmadnian",
       title,
       description,
-      images: [{ url: ogImage, alt: title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
