@@ -61,6 +61,11 @@ export default async function LocaleLayout({
 
   return (
     <html
+      // Tells Next the CSS smooth scrolling is intentional, so it
+      // disables it during route changes; without this, navigating
+      // smooth-scrolls through the new page's segments and lands at
+      // the footer instead of the top.
+      data-scroll-behavior="smooth"
       lang={locale}
       dir={locale === "fa" ? "rtl" : "ltr"}
       className={`${vazirmatn.variable} ${cormorant.variable} ${jost.variable}`}
