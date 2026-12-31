@@ -1,5 +1,5 @@
 import { siteUrl } from "./content";
-import type { Locale, SiteContent } from "./types";
+import type { Article, Locale, SiteContent } from "./types";
 
 /** Structured data graph: Person + WebSite + ProfessionalService + FAQPage. */
 export function siteJsonLd(locale: Locale, content: SiteContent) {
@@ -90,4 +90,42 @@ export function siteJsonLd(locale: Locale, content: SiteContent) {
       },
     ],
   };
+}
+
+/** Structured data for one journal article: Article + FAQPage. */
+export function articleJsonLd(locale: Locale, article: Article, content: SiteContent) {
+  const url = `${siteUrl}/${locale}/journal/${article.slug}`;
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      "@id": `${url}#article`,
+      headline: article.title[locale],
+      description: article.seoDescription[locale] || article.excerpt[locale],
+      inLanguage: locale === "fa" ? "fa-IR" : "en",
+      datePublished: article.publishedAt,
+      mainEntityOfPage: url,
+      image: article.coverImage || undefined,
+      keywords: article.keywords.join(", ") || undefined,
+      author: {
+        "@type": "Person",
+        "@id": `${siteUrl}/#person`,
+        name: content.profile.name[locale],
+        url: `${siteUrl}/${locale}/about`,
+      },
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+  ];
+  if (article.faqs.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      inLanguage: locale === "fa" ? "fa-IR" : "en",
+      mainEntity: article.faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question[locale],
+        acceptedAnswer: { "@type": "Answer", text: faq.answer[locale] },
+      })),
+    });
+  }
+  return { "@context": "https://schema.org", "@graph": graph };
 }

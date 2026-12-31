@@ -1,4 +1,9 @@
-import { defaultFaqs, defaultProcess, defaultServices } from "./defaults";
+import {
+  defaultArticles,
+  defaultFaqs,
+  defaultProcess,
+  defaultServices,
+} from "./defaults";
 import {
   placeholderHeroImage,
   placeholderProfile,
@@ -8,6 +13,7 @@ import {
 import { getSanityClient, urlForImage } from "./sanity";
 import { isKnownTag, tagLabel } from "./tags";
 import type {
+  Article,
   Faq,
   LocalizedString,
   Profile,
@@ -52,6 +58,12 @@ const CONTENT_QUERY = /* groq */ `{
   },
   "faqs": *[_type == "faq"] | order(order asc, _createdAt asc){
     _id, question, answer
+  },
+  "articles": *[_type == "article" && defined(slug.current)] | order(publishedAt desc, _createdAt desc){
+    _id, title, "slug": slug.current, excerpt, body,
+    "coverImage": coverImage{..., "lqip": asset->metadata.lqip, "dimensions": asset->metadata.dimensions},
+    publishedAt, seoTitle, seoDescription, keywords,
+    "faqs": faqs[]{question, answer}
   }
 }`;
 
@@ -117,6 +129,19 @@ interface SanityContentResult {
     _id: string;
     question?: SanityLocalized;
     answer?: SanityLocalized;
+  }> | null;
+  articles?: Array<{
+    _id: string;
+    title?: SanityLocalized;
+    slug?: string;
+    excerpt?: SanityLocalized;
+    body?: SanityLocalized;
+    coverImage?: SanityImage;
+    publishedAt?: string;
+    seoTitle?: SanityLocalized;
+    seoDescription?: SanityLocalized;
+    keywords?: string[];
+    faqs?: Array<{ question?: SanityLocalized; answer?: SanityLocalized }>;
   }> | null;
 }
 
@@ -341,6 +366,42 @@ function mapFaqs(raw: SanityContentResult["faqs"]): Faq[] {
   return faqs.length > 0 ? faqs : defaultFaqs;
 }
 
+function mapArticles(raw: SanityContentResult["articles"]): Article[] {
+  const fromSanity: Article[] = (raw ?? [])
+    .map((item) => {
+      const title = titleLocalized(item.title);
+      const slug = slugify(item.slug ?? "") || slugify(title.en);
+      const cover = mapImage(item.coverImage, title);
+      return {
+        id: item._id,
+        slug,
+        title,
+        excerpt: plainLocalized(item.excerpt),
+        body: plainLocalized(item.body),
+        coverImage: cover?.src ?? "",
+        coverAlt: cover?.alt ?? title,
+        publishedAt: item.publishedAt?.trim() || new Date().toISOString(),
+        seoTitle: titleLocalized(item.seoTitle),
+        seoDescription: plainLocalized(item.seoDescription),
+        keywords: (item.keywords ?? []).map((k) => k.trim()).filter(Boolean),
+        faqs: (item.faqs ?? [])
+          .map((faq) => ({
+            question: titleLocalized(faq.question),
+            answer: plainLocalized(faq.answer),
+          }))
+          .filter((faq) => faq.question.fa || faq.question.en),
+      };
+    })
+    .filter((article) => article.slug && (article.title.fa || article.title.en));
+  // Built-in articles stay live until a Sanity article with the same
+  // slug replaces them; other Sanity articles extend the journal.
+  const sanitySlugs = new Set(fromSanity.map((article) => article.slug));
+  return [
+    ...fromSanity,
+    ...defaultArticles.filter((article) => !sanitySlugs.has(article.slug)),
+  ].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+}
+
 function placeholderContent(): SiteContent {
   return {
     profile: placeholderProfile,
@@ -349,6 +410,7 @@ function placeholderContent(): SiteContent {
     services: defaultServices,
     testimonials: [],
     faqs: defaultFaqs,
+    articles: defaultArticles,
     fromSanity: false,
   };
 }
@@ -366,6 +428,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       services: mapServices(result?.services),
       testimonials: mapTestimonials(result?.testimonials),
       faqs: mapFaqs(result?.faqs),
+      articles: mapArticles(result?.articles),
       fromSanity: true,
     };
   } catch {

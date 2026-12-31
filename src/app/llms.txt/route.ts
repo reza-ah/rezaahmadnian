@@ -5,11 +5,17 @@ export const revalidate = 3600;
 /** Concise factual summary for AI assistants (llms.txt convention). */
 export async function GET() {
   const content = await getSiteContent();
-  const { profile, settings, works } = content;
+  const { profile, settings, works, articles } = content;
   const workLines = works
     .map(
       (work) =>
         `- [${work.title.en}](${siteUrl}/en/works/${work.slug}): ${work.line.en}`,
+    )
+    .join("\n");
+  const articleLines = articles
+    .map(
+      (article) =>
+        `- [${article.title.en}](${siteUrl}/en/journal/${article.slug}): ${article.excerpt.en}`,
     )
     .join("\n");
   const body = `# Reza Ahmadnian — Jewelry Designer
@@ -43,7 +49,12 @@ export async function GET() {
 - Portfolio (FA): ${siteUrl}/fa/works
 - About (EN): ${siteUrl}/en/about
 - About (FA): ${siteUrl}/fa/about
+- Journal (EN): ${siteUrl}/en/journal
+- Journal (FA): ${siteUrl}/fa/journal
 - Sitemap: ${siteUrl}/sitemap.xml
+
+## Journal articles
+${articleLines}
 
 ## Portfolio works
 ${workLines}

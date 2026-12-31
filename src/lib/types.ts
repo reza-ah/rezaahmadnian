@@ -97,6 +97,28 @@ export interface Faq {
   answer: LocalizedString;
 }
 
+export interface ArticleFaq {
+  question: LocalizedString;
+  answer: LocalizedString;
+}
+
+export interface Article {
+  id: string;
+  slug: string;
+  title: LocalizedString;
+  excerpt: LocalizedString;
+  /** Markdown-lite body: ## headings, - / 1. lists, **bold**, [text](/fa/works) links. */
+  body: LocalizedString;
+  coverImage: string;
+  coverAlt: LocalizedString;
+  /** ISO date string. */
+  publishedAt: string;
+  seoTitle: LocalizedString;
+  seoDescription: LocalizedString;
+  keywords: string[];
+  faqs: ArticleFaq[];
+}
+
 export interface SiteContent {
   profile: Profile;
   works: Work[];
@@ -104,6 +126,7 @@ export interface SiteContent {
   services: Service[];
   testimonials: Testimonial[];
   faqs: Faq[];
+  articles: Article[];
   /** True when content came from Sanity, false for built-in placeholders. */
   fromSanity: boolean;
 }

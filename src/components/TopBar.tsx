@@ -74,6 +74,7 @@ export default function TopBar({
   const navItems = [
     { href: `/${locale}`, label: dict.home, exact: true },
     { href: `/${locale}/works`, label: dict.works, exact: false },
+    { href: `/${locale}/journal`, label: dict.journal, exact: false },
     { href: `/${locale}/about`, label: dict.aboutMe, exact: false },
     { href: `/${locale}#contact`, label: dict.contact, exact: false },
   ];

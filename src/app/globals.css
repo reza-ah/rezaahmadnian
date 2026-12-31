@@ -1526,3 +1526,90 @@ html[lang="fa"] .detail-specs dt { letter-spacing: 0.02em; font-size: 0.98rem; }
 }
 .faq-question { flex: 1 1 auto; min-width: 0; text-align: start; }
 .faq-item summary::after { flex-shrink: 0; }
+
+/* ---------- Journal ---------- */
+.journal-intro { margin-top: 1rem; color: var(--muted); font-size: 1.08rem; max-width: 40rem; }
+.journal-list { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 3vw, 2.6rem); }
+.journal-card {
+  background: #f7f5f0;
+  border: 1px solid rgba(17, 17, 16, 0.09);
+  border-radius: 22px;
+  padding: clamp(0.8rem, 1.6vw, 1.2rem);
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.45s ease;
+}
+.journal-card:hover { box-shadow: var(--shadow-soft); }
+.journal-card-media { display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 3 / 2; background: #e9e9e9; margin-bottom: 1.2rem; }
+.journal-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.journal-card-text { padding: 0.4rem 0.5rem 0.6rem; display: flex; flex-direction: column; flex: 1; }
+.journal-date { color: var(--muted); font-size: 0.92rem; margin-bottom: 0.5rem; }
+.journal-card-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+html[lang="fa"] .journal-card-title { font-family: var(--fa); font-weight: 600; line-height: 1.6; }
+.journal-card-title a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.18em; }
+.journal-excerpt { margin-top: 0.8rem; color: var(--ink-dim); font-size: 1.02rem; }
+.journal-read {
+  margin-top: auto;
+  padding-top: 1.1rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+.journal-read:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+.article { max-width: 46rem; margin-inline: auto; }
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 1.6rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.article-back:hover { color: var(--ink); text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 0.2em; }
+.article-title {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ink);
+}
+html[lang="fa"] .article-title { font-family: var(--fa); font-weight: 600; line-height: 1.55; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.article-meta { margin-top: 1.1rem; color: var(--muted); font-size: 0.98rem; }
+.article-author { font-weight: 600; color: var(--gold-deep); }
+.article-author:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.article-cover { margin-top: 2rem; border-radius: 22px; overflow: hidden; border: 1px solid var(--hairline-soft); }
+.article-cover img { width: 100%; height: auto; display: block; }
+.article-body { margin-top: 2.2rem; font-size: 1.12rem; color: var(--ink-dim); }
+.article-body p { margin-bottom: 1.35rem; }
+.article-body strong { color: var(--ink); font-weight: 600; }
+.article-heading {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 2.6rem 0 1.1rem;
+}
+html[lang="fa"] .article-heading { font-family: var(--fa); font-weight: 600; line-height: 1.6; }
+.article-list { margin: 0 0 1.35rem; padding-inline-start: 1.4rem; display: flex; flex-direction: column; gap: 0.55rem; }
+.article-list li::marker { color: var(--gold-deep); font-weight: 600; }
+.article-link { color: var(--gold-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hairline); text-underline-offset: 0.2em; }
+.article-link:hover { color: var(--ink); }
+.article-faq { margin-top: 1rem; }
+.article-faq .faq-list { max-width: none; }
+.article-ctas { margin-top: 3rem; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+@media (max-width: 860px) {
+  .journal-list { grid-template-columns: 1fr; }
+  .article-body { font-size: 1.06rem; }
+  .article-ctas .btn { min-height: 48px; }
+}

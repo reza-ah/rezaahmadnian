@@ -36,3 +36,14 @@ export const localizedImage = defineType({
     }),
   ],
 });
+
+/** A full article body in Persian and English (markdown-lite text). */
+export const localizedArticleText = defineType({
+  name: "localizedArticleText",
+  title: "متن مقالهٔ دوزبانه",
+  type: "object",
+  fields: [
+    defineField({ name: "fa", title: "فارسی", type: "text", rows: 24 }),
+    defineField({ name: "en", title: "English", type: "text", rows: 24 }),
+  ],
+});

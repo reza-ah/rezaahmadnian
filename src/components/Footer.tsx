@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import type { Dictionary } from "@/lib/dictionary";
 import type { Locale, Profile, SiteSettings } from "@/lib/types";
 
@@ -38,6 +40,7 @@ export default function Footer({
 
           <nav className="footer-links" aria-label={dict.contact}>
             <p className="contact-intro">{dict.contactIntro}</p>
+            <Link href={`/${locale}/journal`}>{dict.journal}</Link>
             <a href={`mailto:${settings.email}`}>{settings.email}</a>
             {settings.whatsappUrl && (
               <a

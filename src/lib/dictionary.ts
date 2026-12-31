@@ -81,6 +81,14 @@ export interface Dictionary {
   categoryLabel: string;
   yearLabel: string;
   contactIntro: string;
+  journal: string;
+  eyebrowJournal: string;
+  journalIntro: string;
+  readArticle: string;
+  backToJournal: string;
+  journalMetaTitle: string;
+  journalMetaDescription: string;
+  noArticles: string;
 }
 
 export const dictionary: Record<Locale, Dictionary> = {
@@ -168,6 +176,15 @@ export const dictionary: Record<Locale, Dictionary> = {
     categoryLabel: "دسته‌بندی",
     yearLabel: "سال",
     contactIntro: "برای پروژهٔ طراحی یا مدل‌سازی سه‌بعدی، ایمیل یا واتساپ سریع‌ترین راه است.",
+    journal: "ژورنال",
+    eyebrowJournal: "نوشته‌ها",
+    journalIntro: "نوشته‌هایی دربارهٔ طراحی و مدل‌سازی سه‌بعدی جواهرات؛ ساده و کاربردی، از تجربهٔ کار.",
+    readArticle: "خواندن مقاله",
+    backToJournal: "بازگشت به ژورنال",
+    journalMetaTitle: "ژورنال طراحی و مدل‌سازی سه‌بعدی جواهرات | رضا احمدنیان",
+    journalMetaDescription:
+      "نوشته‌های رضا احمدنیان دربارهٔ طراحی جواهرات، مدل‌سازی سه‌بعدی و خدمات CAD جواهرات؛ مراحل کار، فایل‌های STL و 3DM و نکته‌های کاربردی برای برندها و سفارش شخصی.",
+    noArticles: "هنوز مقاله‌ای منتشر نشده است.",
   },
   en: {
     home: "Home",
@@ -253,5 +270,14 @@ export const dictionary: Record<Locale, Dictionary> = {
     categoryLabel: "Category",
     yearLabel: "Year",
     contactIntro: "For a design or 3D modeling project, email or WhatsApp is the fastest way to reach me.",
+    journal: "Journal",
+    eyebrowJournal: "Journal",
+    journalIntro: "Notes on jewelry design and 3D jewelry modeling — plain, practical, from the work itself.",
+    readArticle: "Read article",
+    backToJournal: "Back to journal",
+    journalMetaTitle: "Jewelry Design & 3D Modeling Journal | Reza Ahmadnian",
+    journalMetaDescription:
+      "Articles by Reza Ahmadnian on jewelry design, 3D jewelry modeling and jewelry CAD services: process, STL and 3DM deliverables, and practical notes for brands and custom projects.",
+    noArticles: "No articles published yet.",
   },
 };
