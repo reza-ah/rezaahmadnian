@@ -197,10 +197,10 @@ Turnaround is usually 4 to 7 days depending on complexity. If the model has an e
 
 You can see examples in my [portfolio](/en/works), and to start a project, message me through the contact section of this site.`,
     },
-    coverImage: "",
+    coverImage: "/images/journal/3d-jewelry-modeling.webp",
     coverAlt: {
-      fa: "مدل‌سازی سه‌بعدی جواهرات",
-      en: "3D jewelry modeling",
+      fa: "تبدیل مدل سه‌بعدی انگشتر طلا به قطعه نهایی",
+      en: "3D jewelry model of a gold ring becoming the finished piece",
     },
     publishedAt: "2026-12-31",
     seoTitle: {
