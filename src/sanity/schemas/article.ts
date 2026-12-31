@@ -17,7 +17,7 @@ export const article = defineType({
       title: "آدرس صفحهٔ مقاله (Slug)",
       type: "slug",
       description:
-        "آدرس صفحهٔ مقاله، مثلاً 3d-jewelry-modeling. مقالهٔ داخلی با همین اسلاگ جایگزین می‌شود.",
+        "آدرس صفحهٔ مقاله، مثلاً 3d-jewelry-modeling.",
       options: { source: "title.en", maxLength: 80 },
       validation: (rule) => rule.required(),
     }),
@@ -32,7 +32,7 @@ export const article = defineType({
       title: "متن مقاله",
       type: "localizedArticleText",
       description:
-        "هر پاراگراف با یک خط خالی جدا شود. تیتر با ## شروع شود، مورد فهرست با - یا 1. ، متن مهم بین ** ** و لینک به شکل [متن](/fa/works).",
+        "هر پاراگراف با یک خط خالی جدا شود. تیتر با ## شروع شود، مورد فهرست با - یا 1. ، متن مهم بین ** ** و لینک به شکل [متن](/fa/works). عکس داخل متن: یک خط جدا به شکل ![توضیح عکس](آدرس عکس) — آدرس عکس از بخش تصاویر Sanity کپی شود.",
     }),
     defineField({
       name: "coverImage",

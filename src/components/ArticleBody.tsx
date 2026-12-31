@@ -46,9 +46,9 @@ function renderInline(text: string, locale: Locale, keyPrefix: string): ReactNod
 }
 
 /**
- * Article body renderer for the markdown-lite format used in
- * defaults.ts and Sanity: blank line = paragraph, "## " = heading,
- * "- " = bullet list, "1. " = numbered list.
+ * Article body renderer for the markdown-lite format used in Sanity:
+ * blank line = paragraph, "## " = heading, "- " = bullet list,
+ * "1. " = numbered list, "![alt](url)" alone in a block = image.
  */
 export default function ArticleBody({
   text,
@@ -66,6 +66,15 @@ export default function ArticleBody({
     <div className="article-body">
       {blocks.map((block, blockIndex) => {
         const key = `block-${blockIndex}`;
+        const image = block.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+        if (image) {
+          return (
+            <figure key={key} className="article-image">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={image[2]} alt={image[1]} loading="lazy" />
+            </figure>
+          );
+        }
         if (block.startsWith("## ")) {
           return (
             <h2 key={key} className="article-heading">
